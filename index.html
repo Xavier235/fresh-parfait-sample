@@ -83,18 +83,20 @@
   /* Size cards */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media(max-width:700px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    cursor:pointer;text-align:left;width:100%;padding:0;font:inherit;color:inherit;
-    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-  .card:hover{transform:translateY(-3px)}
-  .card:active{transform:translateY(-1px) scale(.99)}
-  .card.selected{border-color:var(--accent);box-shadow:0 14px 36px oklch(50% .20 25/.20)}
+  .card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .card img{width:100%;height:280px;object-fit:cover;object-position:center;display:block}
   .cardbody{display:block;padding:18px 20px 20px}
   .cardbody strong{font-size:24px}
   .card .price{font-size:27px;font-weight:900}
-  .card .picked{display:none;color:var(--accent);font-weight:800;margin-top:8px}
-  .card.selected .picked{display:block}
+  .stepper{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .qty-btn{width:44px;height:44px;flex:none;border-radius:999px;border:2px solid var(--line);
+    background:var(--surface);font-size:22px;font-weight:900;cursor:pointer;color:var(--ink);
+    display:grid;place-items:center;line-height:1}
+  .qty-btn:hover{border-color:var(--brown)}
+  .qty-btn:active{transform:scale(.96)}
+  .qty-val{font-size:21px;font-weight:900;min-width:30px;text-align:center}
+  .qty-label{color:var(--muted);font-size:14px}
+  .line-amt{margin-left:auto;font-weight:900;color:var(--brown)}
 
   /* Exploded layers: slices of the Large picture, spread by scroll (--spread 0..1 set in JS) */
   .layers-wrap{background:var(--surface);border:1px solid var(--line);border-radius:28px;
@@ -138,28 +140,42 @@
   .compare-controls input[type=range]{flex:1;min-width:180px;height:44px;accent-color:var(--accent)}
   .compare-controls .btn{padding:13px 20px;font-size:16px}
 
-  /* Order builder */
+  /* Order list + customer details */
   .builder{position:relative;background:var(--surface);border:1px solid var(--line);
     border-radius:28px;padding:24px;overflow:hidden}
   .builder .builder-note{color:var(--muted);margin:0 0 18px;line-height:1.5}
+  .summary{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 20px}
+  .summary-title{font-size:18px;margin:0 0 10px}
+  .order-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .order-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .line-info{font-weight:800}
+  .line-controls{display:flex;align-items:center;gap:8px}
+  .mini-btn{width:40px;height:40px;border-radius:999px;border:2px solid var(--line);background:var(--surface);
+    font-size:19px;font-weight:900;cursor:pointer;color:var(--ink);display:grid;place-items:center;line-height:1}
+  .mini-btn:hover{border-color:var(--brown)}
+  .mini-qty{font-weight:900;min-width:24px;text-align:center}
+  .remove-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:8px 13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+  .remove-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .empty-note{color:var(--muted);margin:0;line-height:1.5}
+  .field{margin:0 0 16px}
+  .field .hint{color:var(--muted);font-size:14px;margin:6px 0 0}
   label{font-weight:800;display:block}
-  .qty{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
-  .qty button{width:48px;height:48px;border-radius:999px;border:2px solid var(--line);
-    background:var(--surface);font-size:24px;font-weight:800;cursor:pointer;color:var(--ink)}
-  .qty button:hover{border-color:var(--brown)}
-  .qty .val{font-size:23px;font-weight:900;min-width:36px;text-align:center}
-  .qty .hint{color:var(--muted)}
-  textarea{width:100%;min-height:136px;border:1px solid var(--line);border-radius:16px;
+  input[type=text],input[type=tel]{width:100%;padding:14px;font:inherit;line-height:1.5;
+    border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);margin-top:8px}
+  textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:16px;
     padding:14px;font:inherit;line-height:1.5;background:var(--bg);color:var(--ink);margin-top:8px}
-  .total{font-size:26px;font-weight:900;margin:14px 0 16px}
+  .total{font-size:24px;font-weight:900;margin:14px 0 0}
+  .error{color:var(--accent-dark);font-weight:800;margin:4px 0 14px;line-height:1.45}
   .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;position:relative}
+  .send-note{color:var(--muted);line-height:1.5;margin:12px 0 0}
   .copied{color:oklch(42% .12 145);font-weight:800}
   .contact{margin-top:20px;line-height:1.55}
   .contact .num{font-size:20px;font-weight:900;color:var(--ink);text-decoration:none}
   .contact .num:hover{text-decoration:underline}
   .contact .insta{font-weight:800;color:oklch(42% .09 62);text-decoration:none}
   .contact .insta:hover{text-decoration:underline}
-  footer a{color:oklch(42% .09 62);font-weight:700}
   .contact p{margin:6px 0 14px;color:var(--muted)}
   .note{background:var(--bg);border:1px dashed var(--tan);border-radius:18px;
     padding:16px 18px;margin-top:18px;color:var(--muted);line-height:1.55}
@@ -215,34 +231,52 @@
 
   <section id="sizes" class="reveal" aria-label="Parfait sizes and yogurt">
     <h2>Medium, Large or Yogurt?</h2>
-    <p class="section-note">Tap a card. The order message below updates straight away.</p>
+    <p class="section-note">Set how many of each you want. Your order list below updates straight away.</p>
     <div class="grid">
-      <button class="card selected" type="button" data-size="Medium" data-price="3000" aria-pressed="true">
+      <div class="card" data-product="Medium">
         <img src="images/parfait-medium.webp" alt="Medium parfait cup with cream, granola, coconut flakes and red grapes">
-        <span class="cardbody">
+        <div class="cardbody">
           <strong>Medium</strong><br>
           <span class="price">₦3,000</span>
-          <span class="picked">Selected ✓</span>
-        </span>
-      </button>
+          <div class="stepper" role="group" aria-label="Medium parfait quantity">
+            <button type="button" class="qty-btn" data-dec="Medium" aria-label="Decrease Medium quantity">−</button>
+            <span class="qty-val" id="qty-Medium" aria-live="polite">0</span>
+            <span class="qty-label">in your order</span>
+            <button type="button" class="qty-btn" data-inc="Medium" aria-label="Increase Medium quantity">+</button>
+            <span class="line-amt" id="line-Medium"></span>
+          </div>
+        </div>
+      </div>
 
-      <button class="card" type="button" data-size="Large" data-price="4000" aria-pressed="false">
+      <div class="card" data-product="Large">
         <img src="images/parfait-large.webp" alt="Large tall parfait cup with cream, granola, coconut flakes, grapes and strawberries">
-        <span class="cardbody">
+        <div class="cardbody">
           <strong>Large</strong><br>
           <span class="price">₦4,000</span>
-          <span class="picked">Selected ✓</span>
-        </span>
-      </button>
+          <div class="stepper" role="group" aria-label="Large parfait quantity">
+            <button type="button" class="qty-btn" data-dec="Large" aria-label="Decrease Large quantity">−</button>
+            <span class="qty-val" id="qty-Large" aria-live="polite">0</span>
+            <span class="qty-label">in your order</span>
+            <button type="button" class="qty-btn" data-inc="Large" aria-label="Increase Large quantity">+</button>
+            <span class="line-amt" id="line-Large"></span>
+          </div>
+        </div>
+      </div>
 
-      <button class="card" type="button" data-size="Yogurt" data-price="3500" aria-pressed="false">
+      <div class="card" data-product="Yogurt">
         <img src="images/yogurt.webp" alt="Cold creamy yogurt cup with strawberries and mint beside it">
-        <span class="cardbody">
+        <div class="cardbody">
           <strong>Yogurt</strong><br>
           <span class="price">₦3,500</span>
-          <span class="picked">Selected ✓</span>
-        </span>
-      </button>
+          <div class="stepper" role="group" aria-label="Yogurt quantity">
+            <button type="button" class="qty-btn" data-dec="Yogurt" aria-label="Decrease Yogurt quantity">−</button>
+            <span class="qty-val" id="qty-Yogurt" aria-live="polite">0</span>
+            <span class="qty-label">in your order</span>
+            <button type="button" class="qty-btn" data-inc="Yogurt" aria-label="Increase Yogurt quantity">+</button>
+            <span class="line-amt" id="line-Yogurt"></span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -288,31 +322,45 @@
   </section>
 
   <section class="builder reveal" id="order">
-    <h2 style="margin-top:0">Build your order message</h2>
-    <p class="builder-note">Your message updates here as you pick. Tap WhatsApp below to send it from your own phone.</p>
+    <h2 style="margin-top:0">Your order</h2>
+    <p class="builder-note">Set quantities above, add your details, then place the order on WhatsApp.</p>
 
-    <label id="qtyLabel">Quantity</label>
-    <div class="qty" role="group" aria-labelledby="qtyLabel">
-      <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
-      <span class="val" id="qtyDisplay">1</span>
-      <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
-      <span class="hint">1–20 cups</span>
+    <div class="summary">
+      <h3 class="summary-title" id="summaryHeading">Order summary</h3>
+      <ul class="order-list" id="orderList" aria-live="polite" aria-labelledby="summaryHeading"></ul>
+      <p class="empty-note" id="emptyNote">No items yet — set a quantity above.</p>
+      <div class="total" id="totalDisplay" aria-live="polite">Items total: ₦0</div>
     </div>
 
-    <label for="msg">Your order message</label>
-    <textarea id="msg" readonly></textarea>
-    <div class="total" id="totalDisplay" aria-live="polite">Total: ₦3,000</div>
+    <div class="field">
+      <label for="custName">Your name</label>
+      <input type="text" id="custName" autocomplete="name" placeholder="Your full name">
+      <p class="hint">So she knows who is ordering.</p>
+    </div>
+    <div class="field">
+      <label for="custPhone">Phone number</label>
+      <input type="tel" id="custPhone" autocomplete="tel" inputmode="tel" placeholder="For confirmation">
+      <p class="hint">Only used to confirm your order on WhatsApp.</p>
+    </div>
+    <div class="field">
+      <label for="custAddr">Delivery address or note</label>
+      <textarea id="custAddr" rows="3" autocomplete="street-address" placeholder="Where to deliver, or anything she should know"></textarea>
+    </div>
+
+    <p class="error" id="orderError" role="alert" hidden></p>
+
     <div class="copy-row" id="copyRow">
-      <button class="btn secondary" type="button" id="copyBtn">Copy order message</button>
+      <a class="btn" id="waBtn" href="https://wa.me/2348072667409" target="_blank" rel="noopener">Place order on WhatsApp</a>
+      <button class="btn secondary" type="button" id="copyBtn">Copy order</button>
       <span class="copied" id="copied" aria-live="polite"></span>
     </div>
+    <p class="send-note">Tap WhatsApp, then tap Send there to place your order. Nothing is charged here — payment and delivery are confirmed with her on WhatsApp.</p>
 
     <div class="contact">
       <label>Order on WhatsApp or call</label>
       <p><a class="num" href="tel:+2348072667409">+234 807 266 7409</a><br>
-      Message on WhatsApp to confirm delivery. Your order opens ready to send.<br>
+      Message on WhatsApp to confirm delivery.<br>
       Instagram: <a class="insta" href="https://www.instagram.com/tizo_parfait/" target="_blank" rel="noopener">@tizo_parfait</a></p>
-      <a class="btn" id="waBtn" href="https://wa.me/2348072667409" target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
 
     <div class="note">
@@ -334,78 +382,151 @@
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Size + quantity + animated total ---------- */
-  var selectedSize = "Medium", selectedPrice = 3000, qty = 1;
-  var shownTotal = 3000, totalAnim = null;
-  var qtyEl = document.getElementById("qtyDisplay");
+  /* ---------- Order list: quantities, summary, customer details ---------- */
+  var PRODUCTS = [
+    { id: "Medium", label: "Medium parfait", price: 3000 },
+    { id: "Large", label: "Large parfait", price: 4000 },
+    { id: "Yogurt", label: "Yogurt", price: 3500 }
+  ];
+  var quantities = { Medium: 0, Large: 0, Yogurt: 0 };
+  var MAX_QTY = 20;
+
+  var orderList = document.getElementById("orderList");
+  var emptyNote = document.getElementById("emptyNote");
   var totalEl = document.getElementById("totalDisplay");
-  var msgEl = document.getElementById("msg");
-  var copiedEl = document.getElementById("copied");
   var waBtn = document.getElementById("waBtn");
+  var copiedEl = document.getElementById("copied");
+  var orderError = document.getElementById("orderError");
+  var custName = document.getElementById("custName");
+  var custPhone = document.getElementById("custPhone");
+  var custAddr = document.getElementById("custAddr");
 
   function money(n){ return "₦" + Math.round(n).toLocaleString("en-NG"); }
+  function productById(id){ for (var k = 0; k < PRODUCTS.length; k++){ if (PRODUCTS[k].id === id) return PRODUCTS[k]; } return null; }
+  function cartTotal(){ var t = 0; PRODUCTS.forEach(function(pr){ t += pr.price * quantities[pr.id]; }); return t; }
+  function cartCount(){ var c = 0; PRODUCTS.forEach(function(pr){ c += quantities[pr.id]; }); return c; }
 
-  function animateTotal(target){
-    if (totalAnim) cancelAnimationFrame(totalAnim);
-    if (reduced || shownTotal === target){
-      shownTotal = target;
-      totalEl.textContent = "Total: " + money(target);
-      return;
-    }
-    var from = shownTotal, start = null;
-    function step(ts){
-      if (!start) start = ts;
-      var p = Math.min(1, (ts - start) / 450);
-      var eased = 1 - Math.pow(1 - p, 3);
-      shownTotal = from + (target - from) * eased;
-      totalEl.textContent = "Total: " + money(shownTotal);
-      if (p < 1) totalAnim = requestAnimationFrame(step);
-      else { shownTotal = target; totalEl.textContent = "Total: " + money(target); }
-    }
-    totalAnim = requestAnimationFrame(step);
+  function buildMessage(){
+    var name = custName.value.trim();
+    var phone = custPhone.value.trim();
+    var addr = custAddr.value.trim();
+    var lines = [];
+    lines.push("Hello Tizo's Parfait, I would like to place an order.");
+    if (name) lines.push("Name: " + name);
+    if (phone) lines.push("Phone: " + phone);
+    lines.push("Order:");
+    var any = false;
+    PRODUCTS.forEach(function(pr){
+      var q = quantities[pr.id];
+      if (q > 0){ lines.push("- " + pr.label + " x" + q + " — " + money(pr.price * q)); any = true; }
+    });
+    if (!any) lines.push("- (no items yet)");
+    lines.push("Items total: " + money(cartTotal()));
+    if (addr) lines.push("Delivery address/note: " + addr);
+    lines.push("Please confirm availability, delivery and payment.");
+    return lines.join("\n");
   }
 
-  function update(){
-    var total = selectedPrice * qty;
-    qtyEl.textContent = qty;
-    animateTotal(total);
-    var isYogurt = selectedSize === "Yogurt";
-    msgEl.value =
-      "Hello, I would like to order " + (isYogurt ? "yogurt" : "parfait") + ".\n" +
-      (isYogurt ? "Item: Yogurt" : "Size: " + selectedSize) + "\n" +
-      "Quantity: " + qty + "\n" +
-      "Unit price: " + money(selectedPrice) + "\n" +
-      "Total: " + money(total) + "\n" +
-      "Please confirm availability and delivery.";
-    waBtn.href = "https://wa.me/2348072667409?text=" + encodeURIComponent(msgEl.value);
+  function smallButton(action, productId, text, label){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = action === "remove" ? "remove-btn" : "mini-btn";
+    b.textContent = text;
+    b.setAttribute("aria-label", label);
+    b.setAttribute("data-action", action);
+    b.setAttribute("data-product", productId);
+    return b;
+  }
+
+  function renderSummary(){
+    orderList.textContent = "";
+    var any = false;
+    PRODUCTS.forEach(function(pr){
+      var q = quantities[pr.id];
+      var qtyEl = document.getElementById("qty-" + pr.id);
+      if (qtyEl) qtyEl.textContent = q;
+      var lineEl = document.getElementById("line-" + pr.id);
+      if (lineEl) lineEl.textContent = q > 0 ? money(pr.price * q) : "";
+      if (q > 0){
+        any = true;
+        var li = document.createElement("li");
+        var info = document.createElement("span");
+        info.className = "line-info";
+        info.textContent = pr.label + " × " + q + " — " + money(pr.price * q);
+        var controls = document.createElement("span");
+        controls.className = "line-controls";
+        var qtySpan = document.createElement("span");
+        qtySpan.className = "mini-qty";
+        qtySpan.textContent = q;
+        controls.appendChild(smallButton("dec", pr.id, "−", "Decrease " + pr.label + " quantity"));
+        controls.appendChild(qtySpan);
+        controls.appendChild(smallButton("inc", pr.id, "+", "Increase " + pr.label + " quantity"));
+        controls.appendChild(smallButton("remove", pr.id, "Remove", "Remove " + pr.label + " from order"));
+        li.appendChild(info);
+        li.appendChild(controls);
+        orderList.appendChild(li);
+      }
+    });
+    emptyNote.hidden = any;
+    totalEl.textContent = "Items total: " + money(cartTotal());
+    waBtn.href = "https://wa.me/2348072667409?text=" + encodeURIComponent(buildMessage());
+  }
+
+  function hideError(){ orderError.hidden = true; orderError.textContent = ""; }
+
+  function setQty(id, val){
+    if (!(id in quantities)) return;
+    quantities[id] = Math.max(0, Math.min(MAX_QTY, val));
+    hideError();
     copiedEl.textContent = "";
+    renderSummary();
   }
 
-  function selectSize(size, price, cardEl){
-    selectedSize = size; selectedPrice = price;
-    document.querySelectorAll(".card").forEach(function(c){
-      var on = c === cardEl;
-      c.classList.toggle("selected", on);
-      c.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    update();
+  function validateOrder(){
+    var msg = "";
+    if (cartCount() === 0) msg = "Add at least one item to place your order.";
+    else if (!custName.value.trim()) msg = "Please add your name so she knows who is ordering.";
+    if (msg){
+      orderError.textContent = msg;
+      orderError.hidden = false;
+      if (cartCount() === 0){
+        var firstPlus = document.querySelector('[data-inc="Medium"]');
+        if (firstPlus) firstPlus.focus();
+      } else {
+        custName.focus();
+      }
+      return false;
+    }
+    hideError();
+    return true;
   }
 
-  document.querySelectorAll(".card").forEach(function(card){
-    card.addEventListener("click", function(){
-      selectSize(card.getAttribute("data-size"), parseInt(card.getAttribute("data-price"), 10), card);
-    });
+  /* Card steppers (static controls) */
+  document.querySelectorAll("[data-inc]").forEach(function(b){
+    b.addEventListener("click", function(){ setQty(b.getAttribute("data-inc"), quantities[b.getAttribute("data-inc")] + 1); });
+  });
+  document.querySelectorAll("[data-dec]").forEach(function(b){
+    b.addEventListener("click", function(){ setQty(b.getAttribute("data-dec"), quantities[b.getAttribute("data-dec")] - 1); });
   });
 
-  function cardFor(size){
-    return document.querySelector('.card[data-size="' + size + '"]');
-  }
-
-  document.getElementById("qtyMinus").addEventListener("click", function(){
-    qty = Math.max(1, Math.min(20, qty - 1)); update();
+  /* Summary line controls (rebuilt each render, so delegate) */
+  orderList.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("button[data-action]") : null;
+    if (!btn) return;
+    var id = btn.getAttribute("data-product");
+    var action = btn.getAttribute("data-action");
+    if (action === "inc") setQty(id, quantities[id] + 1);
+    else if (action === "dec") setQty(id, quantities[id] - 1);
+    else if (action === "remove") setQty(id, 0);
   });
-  document.getElementById("qtyPlus").addEventListener("click", function(){
-    qty = Math.max(1, Math.min(20, qty + 1)); update();
+
+  /* Keep the WhatsApp text in sync as details are typed (page memory only) */
+  [custName, custPhone, custAddr].forEach(function(field){
+    field.addEventListener("input", function(){ hideError(); renderSummary(); });
+  });
+
+  waBtn.addEventListener("click", function(e){
+    if (!validateOrder()) e.preventDefault();
   });
 
   /* ---------- Berry burst on copy (never blocks the copy) ---------- */
@@ -433,18 +554,29 @@
   }
 
   copyBtn.addEventListener("click", function(){
-    msgEl.select();
+    if (!validateOrder()) return;
+    var text = buildMessage();
     function done(){
-      copiedEl.textContent = "Copied — paste it into WhatsApp to send.";
+      copiedEl.textContent = "Copied — paste it into WhatsApp to send your order.";
       burst();
     }
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(msgEl.value).then(done).catch(function(){
-        try { document.execCommand("copy"); } catch(e){}
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        } catch(e){}
         done();
       });
     } else {
-      try { document.execCommand("copy"); } catch(e){}
+      try {
+        var ta2 = document.createElement("textarea");
+        ta2.value = text; ta2.style.position = "fixed"; ta2.style.opacity = "0";
+        document.body.appendChild(ta2); ta2.select();
+        document.execCommand("copy"); ta2.remove();
+      } catch(e){}
       done();
     }
   });
@@ -475,14 +607,8 @@
     compareBox.addEventListener(ev, function(){ dragging = false; });
   });
   range.addEventListener("input", function(){ setPos(parseFloat(range.value), true); });
-  document.getElementById("showMedium").addEventListener("click", function(){
-    setPos(100);
-    selectSize("Medium", 3000, cardFor("Medium"));
-  });
-  document.getElementById("showLarge").addEventListener("click", function(){
-    setPos(0);
-    selectSize("Large", 4000, cardFor("Large"));
-  });
+  document.getElementById("showMedium").addEventListener("click", function(){ setPos(100); });
+  document.getElementById("showLarge").addEventListener("click", function(){ setPos(0); });
 
   /* ---------- Scroll reveal ---------- */
   if (reduced || !("IntersectionObserver" in window)){
