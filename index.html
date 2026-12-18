@@ -6,37 +6,152 @@
 <title>Fresh Parfait — Sample Shop</title>
 <meta name="description" content="Sample fresh parfait shopfront. Medium ₦3,000, Large ₦4,000. Generated sample pictures, to be replaced with real product photos.">
 <style>
-  :root{--bg:#fff8f1;--ink:#2b2118;--muted:#7a6a5e;--accent:#b85c38;--card:#ffffff;--line:#eadfd4}
+  /* One warm hue family in OKLCH (hue ~78); one loud berry accent, used only where eyes should go. */
+  :root{
+    --bg:oklch(97.5% .035 82);
+    --surface:oklch(99% .018 82);
+    --ink:oklch(27% .05 70);
+    --muted:oklch(46% .045 68);
+    --line:oklch(87% .045 82);
+    --tan:oklch(80% .085 78);
+    --brown:oklch(42% .09 62);
+    --accent:oklch(50% .20 25);
+    --accent-dark:oklch(43% .19 25);
+    --radius:24px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  .wrap{max-width:1020px;margin:0 auto;padding:20px 18px 56px}
-  .samplebar{background:#2b2118;color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;text-align:center;margin:8px 0 18px}
-  .brand{display:flex;align-items:center;gap:12px;margin:10px 0 18px}
-  .logo{width:52px;height:52px;border-radius:16px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
-  .brand small{color:var(--muted);display:block}
-  h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:6px 0 12px;text-wrap:balance}
-  .lead{font-size:19px;color:var(--muted);max-width:620px;text-wrap:pretty}
-  .prices{font-size:20px;font-weight:800;margin:18px 0}
-  .hero{width:100%;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line)}
-  .hero img{width:100%;height:auto;display:block}
-  .caption{font-size:13px;color:var(--muted);margin:8px 2px 0}
-  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 24px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
-  .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:18px 18px 64px}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-wrap:balance}
+  h1{font-size:clamp(40px,7.5vw,74px);line-height:.98;margin:4px 0 14px;letter-spacing:-.01em}
+  h2{font-size:clamp(28px,4.5vw,40px);line-height:1.08;margin:0 0 10px}
+  p{text-wrap:pretty}
+  .lead{font-size:19px;line-height:1.5;color:var(--muted);max-width:34em;margin:0 0 6px}
+  .samplebar{background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;
+    font-size:14px;font-weight:600;text-align:center;margin:6px 0 20px}
+  .brand{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
+  .logo{width:52px;height:52px;flex:none;border-radius:16px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:21px}
+  .brand strong{font-size:17px}
+  .brand small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .prices{font-size:21px;font-weight:800;margin:16px 0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;
+    border:0;border-radius:999px;padding:16px 26px;font-size:17px;font-weight:800;cursor:pointer;
+    text-decoration:none;transition:background .2s ease,transform .2s ease}
+  .btn:hover{background:var(--accent-dark)}
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+  .btn.secondary:hover{border-color:var(--brown)}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:3px solid var(--accent);outline-offset:3px}
+  .caption{font-size:13px;color:var(--muted);margin:9px 2px 0}
+
+  /* Hero: gentle tilt + scroll parallax (transform only) */
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;margin-top:8px}
+  @media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+  .tilt-scene{perspective:1200px}
+  .tilt{transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
+  .hero-card{border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+    box-shadow:0 24px 60px oklch(42% .09 62/.18)}
+  .hero-card .parallax{overflow:hidden}
+  .hero-card img{width:100%;height:auto;display:block;transform:scale(1.1);will-change:transform}
+  .tilt .caption{transform:translateZ(24px)}
+
+  /* Scroll reveal (GSAP/Lenis-style feel, vanilla IntersectionObserver) */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  section{margin-top:52px}
+  .section-note{color:var(--muted);max-width:38em;margin:0 0 20px;line-height:1.5}
+
+  /* Size cards */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media(max-width:700px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;width:100%}
-  .card.selected{border-color:var(--accent);box-shadow:0 10px 30px rgba(184,92,56,.18)}
-  .card img{width:100%;height:260px;object-fit:cover;display:block}
-  .cardbody{padding:18px}
-  .price{font-size:26px;font-weight:900}
-  .builder{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:20px}
-  label{font-weight:700}
-  .qty{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
-  .qty button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer}
-  textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:16px;padding:14px;font:inherit;background:#fff8f1}
-  .total{font-size:24px;font-weight:900;margin:12px 0}
-  .note{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:16px;margin-top:16px;color:var(--muted)}
-  footer{color:var(--muted);font-size:14px;margin-top:28px}
+  .card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    cursor:pointer;text-align:left;width:100%;padding:0;font:inherit;color:inherit;
+    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+  .card:hover{transform:translateY(-3px)}
+  .card.selected{border-color:var(--accent);box-shadow:0 14px 36px oklch(50% .20 25/.20)}
+  .card img{width:100%;height:280px;object-fit:cover;object-position:center;display:block}
+  .cardbody{display:block;padding:18px 20px 20px}
+  .cardbody strong{font-size:24px}
+  .card .price{font-size:27px;font-weight:900}
+  .card .sub{display:block;color:var(--muted);margin-top:6px;line-height:1.45}
+  .card .picked{display:none;color:var(--accent);font-weight:800;margin-top:8px}
+  .card.selected .picked{display:block}
+
+  /* Exploded layers: slices of the Large sample picture, spread by scroll (--spread 0..1 set in JS) */
+  .layers-wrap{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    padding:26px 18px 20px;display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:28px;align-items:center}
+  @media(max-width:760px){.layers-wrap{grid-template-columns:1fr;padding:22px 14px 16px}}
+  .layer-cup{position:relative;aspect-ratio:3/4;--spread:0}
+  .slice{position:absolute;left:0;right:0;transform:translateY(calc((var(--i) - 2) * 30px * var(--spread)))}
+  .slice .clip{position:absolute;inset:0;overflow:hidden;border-radius:6px}
+  .slice img{position:absolute;left:0;width:100%;height:auto;display:block}
+  .slice .tag{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);
+    font-weight:800;font-size:16px;color:var(--brown);white-space:nowrap;
+    opacity:calc(.25 + .75 * var(--spread))}
+  @media(max-width:760px){
+    .slice .tag{left:auto;right:8px;color:#fff;background:var(--brown);border-radius:999px;
+      padding:5px 12px;font-size:14px}
+  }
+  .layer-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .layer-list li{display:flex;gap:12px;align-items:baseline;font-size:17px;line-height:1.45}
+  .layer-list .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--tan);
+    border:2px solid var(--brown);transform:translateY(1px)}
+  .layer-list strong{display:block;font-size:18px}
+
+  /* Medium vs Large compare: drag, tap buttons, or the range slider (keyboard) */
+  .compare{position:relative;border-radius:28px;overflow:hidden;background:var(--surface);
+    border:1px solid var(--line);aspect-ratio:16/10;touch-action:none;user-select:none;cursor:ew-resize}
+  @media(max-width:700px){.compare{aspect-ratio:4/3.4}}
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .compare .top-img{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+  .compare .divider{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;margin-left:-2px;
+    background:#fff;box-shadow:0 0 0 1px oklch(27% .05 70/.25),0 4px 16px oklch(27% .05 70/.35)}
+  .compare .handle{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);
+    width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;display:grid;
+    place-items:center;font-size:22px;font-weight:900;border:3px solid #fff;
+    box-shadow:0 8px 24px oklch(27% .05 70/.35)}
+  .compare .corner{position:absolute;top:14px;background:var(--ink);color:#fff;border-radius:999px;
+    padding:8px 14px;font-weight:800;font-size:15px}
+  .compare .corner.left{left:14px}
+  .compare .corner.right{right:14px}
+  .compare-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+  .compare-controls input[type=range]{flex:1;min-width:180px;height:44px;accent-color:var(--accent)}
+  .compare-controls .btn{padding:13px 20px;font-size:16px}
+
+  /* Order builder */
+  .builder{position:relative;background:var(--surface);border:1px solid var(--line);
+    border-radius:28px;padding:24px;overflow:hidden}
+  .builder .demo{color:var(--muted);margin:0 0 18px;line-height:1.5}
+  label{font-weight:800;display:block}
+  .qty{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
+  .qty button{width:48px;height:48px;border-radius:999px;border:2px solid var(--line);
+    background:var(--surface);font-size:24px;font-weight:800;cursor:pointer;color:var(--ink)}
+  .qty button:hover{border-color:var(--brown)}
+  .qty .val{font-size:23px;font-weight:900;min-width:36px;text-align:center}
+  .qty .hint{color:var(--muted)}
+  textarea{width:100%;min-height:136px;border:1px solid var(--line);border-radius:16px;
+    padding:14px;font:inherit;line-height:1.5;background:var(--bg);color:var(--ink);margin-top:8px}
+  .total{font-size:26px;font-weight:900;margin:14px 0 16px}
+  .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;position:relative}
+  .copied{color:oklch(42% .12 145);font-weight:800}
+  .note{background:var(--bg);border:1px dashed var(--tan);border-radius:18px;
+    padding:16px 18px;margin-top:18px;color:var(--muted);line-height:1.55}
+  .note strong{color:var(--ink)}
+  .burst-dot{position:absolute;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:3}
+  footer{color:var(--muted);font-size:14px;margin-top:30px;line-height:1.55}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .tilt{transition:none}
+    .card,.btn{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -44,64 +159,122 @@
   <div class="samplebar">Sample website — pictures are generated samples, not real product photos yet</div>
 
   <div class="brand">
-    <div class="logo">P</div>
+    <div class="logo" aria-hidden="true">P</div>
     <div><strong>[Your business name here]</strong><small>Logo and brand name to be added</small></div>
   </div>
 
-  <h1>Fresh parfait, served cold</h1>
-  <p class="lead">Layers of cream, granola and fruit in a chilled cup. Choose your size below — this sample page shows how ordering could work.</p>
-  <p class="prices">Medium ₦3,000 · Large ₦4,000</p>
-  <a class="btn" href="#order">Order parfait</a>
-
-  <div class="hero" style="margin-top:24px">
-    <img src="images/parfait-hero.webp" alt="Three clear parfait cups on crushed ice with cream, granola, grapes and strawberries">
+  <div class="hero-grid">
+    <div>
+      <h1>Fresh parfait, served cold</h1>
+      <p class="lead">Layers of cream, granola and fruit in a chilled cup. Pick a size below — this sample shows how ordering could work.</p>
+      <p class="prices">Medium ₦3,000 · Large ₦4,000</p>
+      <a class="btn" href="#sizes">Pick a size</a>
+    </div>
+    <div class="tilt-scene">
+      <div class="tilt" id="heroTilt">
+        <div class="hero-card">
+          <div class="parallax">
+            <img id="heroImg" src="images/parfait-hero.webp" alt="Three clear parfait cups on crushed ice, layered with cream and granola, topped with grapes, strawberries and berries">
+          </div>
+        </div>
+        <p class="caption">Generated sample picture — to be replaced with a real photo of the product.</p>
+      </div>
+    </div>
   </div>
-  <p class="caption">Generated sample picture — to be replaced with a real photo of the product.</p>
 
-  <section class="grid" aria-label="Parfait sizes">
-    <button class="card selected" type="button" data-size="Medium" data-price="3000" onclick="selectSize(this)">
-      <img src="images/parfait-medium.webp" alt="Medium parfait cup sample">
-      <span class="cardbody" style="display:block">
-        <strong style="font-size:24px">Medium</strong><br>
-        <span class="price">₦3,000</span><br>
-        <span style="color:#7a6a5e">Generated sample picture. Exact flavours/toppings to be confirmed.</span>
-      </span>
-    </button>
+  <section id="sizes" class="reveal" aria-label="Parfait sizes">
+    <h2>Medium or Large?</h2>
+    <p class="section-note">Tap a size. The order message below updates straight away.</p>
+    <div class="grid">
+      <button class="card selected" type="button" data-size="Medium" data-price="3000" aria-pressed="true">
+        <img src="images/parfait-medium.webp" alt="Medium parfait cup with cream, granola, coconut flakes and red grapes">
+        <span class="cardbody">
+          <strong>Medium</strong><br>
+          <span class="price">₦3,000</span>
+          <span class="sub">Sample picture. Flavours and toppings to be confirmed.</span>
+          <span class="picked">Selected ✓</span>
+        </span>
+      </button>
 
-    <button class="card" type="button" data-size="Large" data-price="4000" onclick="selectSize(this)">
-      <img src="images/parfait-large.webp" alt="Large parfait cup sample">
-      <span class="cardbody" style="display:block">
-        <strong style="font-size:24px">Large</strong><br>
-        <span class="price">₦4,000</span><br>
-        <span style="color:#7a6a5e">Generated sample picture. Exact flavours/toppings to be confirmed.</span>
-      </span>
-    </button>
+      <button class="card" type="button" data-size="Large" data-price="4000" aria-pressed="false">
+        <img src="images/parfait-large.webp" alt="Large tall parfait cup with cream, granola, coconut flakes, grapes and strawberries">
+        <span class="cardbody">
+          <strong>Large</strong><br>
+          <span class="price">₦4,000</span>
+          <span class="sub">Sample picture. Flavours and toppings to be confirmed.</span>
+          <span class="picked">Selected ✓</span>
+        </span>
+      </button>
+    </div>
   </section>
 
-  <section class="builder" id="order">
-    <h2 style="margin-top:0">Build your order message</h2>
-    <p style="color:#7a6a5e">This is a demo only — it creates a copyable message and sends nothing.</p>
+  <section id="layers" class="reveal" aria-label="Layers in a parfait cup">
+    <h2>See the layers</h2>
+    <p class="section-note">Keep scrolling — the sample cup opens up, then comes back together. Labels describe this sample picture only.</p>
+    <div class="layers-wrap">
+      <div class="layer-cup" id="layerCup" role="img" aria-label="Sample large parfait cup split into layers: fruit and granola on top, cream, granola and coconut, cream and grapes, and a granola base">
+        <div class="slice" style="--i:0;top:0;height:26%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:0%"></span><span class="tag">Fruit on top</span></div>
+        <div class="slice" style="--i:1;top:26%;height:16%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-162.5%"></span><span class="tag">Cream</span></div>
+        <div class="slice" style="--i:2;top:42%;height:12%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-350%"></span><span class="tag">Granola &amp; coconut</span></div>
+        <div class="slice" style="--i:3;top:54%;height:20%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-270%"></span><span class="tag">Cream &amp; grapes</span></div>
+        <div class="slice" style="--i:4;top:74%;height:26%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-284.6%"></span><span class="tag">Granola base</span></div>
+      </div>
+      <ul class="layer-list">
+        <li><span class="dot"></span><span><strong>Fruit on top</strong>Grapes and strawberries over granola.</span></li>
+        <li><span class="dot"></span><span><strong>Cream</strong>A thick, chilled layer.</span></li>
+        <li><span class="dot"></span><span><strong>Granola &amp; coconut</strong>The crunchy layer.</span></li>
+        <li><span class="dot"></span><span><strong>Cream &amp; grapes</strong>More cream, with fruit through it.</span></li>
+        <li><span class="dot"></span><span><strong>Granola base</strong>Crunch right to the bottom.</span></li>
+      </ul>
+    </div>
+    <p class="caption">Generated sample picture — real flavours and layers to be confirmed by the business.</p>
+  </section>
 
-    <label for="qty">Quantity</label>
-    <div class="qty">
-      <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
-      <strong id="qtyDisplay" style="font-size:22px;min-width:32px;text-align:center">1</strong>
-      <button type="button" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
-      <span style="color:#7a6a5e">1–20 cups</span>
+  <section id="compare" class="reveal" aria-label="Compare Medium and Large parfait cups">
+    <h2>Compare the sizes</h2>
+    <p class="section-note">Drag the divider, tap a button, or use the slider to see Medium next to Large.</p>
+    <div class="compare" id="compareBox" style="--pos:50%">
+      <img src="images/parfait-large.webp" alt="Large parfait cup sample">
+      <img class="top-img" id="compareTop" src="images/parfait-medium.webp" alt="Medium parfait cup sample">
+      <div class="divider" aria-hidden="true"></div>
+      <div class="handle" aria-hidden="true">↔</div>
+      <span class="corner left">Medium · ₦3,000</span>
+      <span class="corner right">Large · ₦4,000</span>
+    </div>
+    <div class="compare-controls">
+      <button class="btn secondary" type="button" id="showMedium">Show Medium</button>
+      <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Compare Medium and Large. Left is Medium, right is Large.">
+      <button class="btn secondary" type="button" id="showLarge">Show Large</button>
+    </div>
+    <p class="caption">Sample pictures — Medium and Large cups as pictured, to be replaced with real product photos.</p>
+  </section>
+
+  <section class="builder reveal" id="order">
+    <h2 style="margin-top:0">Build your order message</h2>
+    <p class="demo">Demo only — this makes a copyable message and sends nothing.</p>
+
+    <label id="qtyLabel">Quantity</label>
+    <div class="qty" role="group" aria-labelledby="qtyLabel">
+      <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+      <span class="val" id="qtyDisplay">1</span>
+      <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+      <span class="hint">1–20 cups</span>
     </div>
 
     <label for="msg">Your order message</label>
     <textarea id="msg" readonly></textarea>
-    <div class="total" id="totalDisplay">Total: ₦3,000</div>
-    <button class="btn" type="button" onclick="copyMsg()">Copy order message</button>
-    <span id="copied" style="margin-left:10px;color:#2e7d32;font-weight:700"></span>
+    <div class="total" id="totalDisplay" aria-live="polite">Total: ₦3,000</div>
+    <div class="copy-row" id="copyRow">
+      <button class="btn" type="button" id="copyBtn">Copy order message</button>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>
 
     <div class="note">
-      <strong>Still to be added:</strong> business name and logo, WhatsApp/phone number, delivery area and delivery fee, and the exact flavours/toppings list.
+      <strong>Still to be added:</strong> business name and logo, WhatsApp/phone number, delivery area and fee, and the exact flavours and toppings list.
     </div>
   </section>
 
-  <div class="note">Keep chilled. Best served cold.</div>
+  <div class="note reveal">Keep chilled. Best served cold.</div>
 
   <footer>
     Sample shopfront only. No payment or checkout on this page. Generated pictures must be replaced with real product photos before use.
@@ -109,52 +282,209 @@
 </main>
 
 <script>
-  var selectedSize = "Medium";
-  var selectedPrice = 3000;
-  var qty = 1;
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function money(n){ return "₦" + n.toLocaleString("en-NG"); }
+  /* ---------- Size + quantity + animated total ---------- */
+  var selectedSize = "Medium", selectedPrice = 3000, qty = 1;
+  var shownTotal = 3000, totalAnim = null;
+  var qtyEl = document.getElementById("qtyDisplay");
+  var totalEl = document.getElementById("totalDisplay");
+  var msgEl = document.getElementById("msg");
+  var copiedEl = document.getElementById("copied");
+
+  function money(n){ return "₦" + Math.round(n).toLocaleString("en-NG"); }
+
+  function animateTotal(target){
+    if (totalAnim) cancelAnimationFrame(totalAnim);
+    if (reduced || shownTotal === target){
+      shownTotal = target;
+      totalEl.textContent = "Total: " + money(target);
+      return;
+    }
+    var from = shownTotal, start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / 450);
+      var eased = 1 - Math.pow(1 - p, 3);
+      shownTotal = from + (target - from) * eased;
+      totalEl.textContent = "Total: " + money(shownTotal);
+      if (p < 1) totalAnim = requestAnimationFrame(step);
+      else { shownTotal = target; totalEl.textContent = "Total: " + money(target); }
+    }
+    totalAnim = requestAnimationFrame(step);
+  }
 
   function update(){
     var total = selectedPrice * qty;
-    document.getElementById("qtyDisplay").textContent = qty;
-    document.getElementById("totalDisplay").textContent = "Total: " + money(total);
-    document.getElementById("msg").value =
+    qtyEl.textContent = qty;
+    animateTotal(total);
+    msgEl.value =
       "Hello, I would like to order parfait.\n" +
       "Size: " + selectedSize + "\n" +
       "Quantity: " + qty + "\n" +
       "Unit price: " + money(selectedPrice) + "\n" +
       "Total: " + money(total) + "\n" +
       "Please confirm availability and delivery.";
-    document.getElementById("copied").textContent = "";
+    copiedEl.textContent = "";
   }
 
-  function selectSize(el){
-    document.querySelectorAll(".card").forEach(function(c){ c.classList.remove("selected"); });
-    el.classList.add("selected");
-    selectedSize = el.getAttribute("data-size");
-    selectedPrice = parseInt(el.getAttribute("data-price"), 10);
-    update();
-    document.getElementById("order").scrollIntoView({behavior:"smooth"});
-  }
-
-  function changeQty(d){
-    qty = Math.max(1, Math.min(20, qty + d));
-    update();
-  }
-
-  function copyMsg(){
-    var ta = document.getElementById("msg");
-    ta.select();
-    navigator.clipboard.writeText(ta.value).then(function(){
-      document.getElementById("copied").textContent = "Copied — paste it into WhatsApp to send.";
-    }).catch(function(){
-      document.execCommand("copy");
-      document.getElementById("copied").textContent = "Copied — paste it into WhatsApp to send.";
+  function selectSize(size, price, cardEl){
+    selectedSize = size; selectedPrice = price;
+    document.querySelectorAll(".card").forEach(function(c){
+      var on = c === cardEl;
+      c.classList.toggle("selected", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    update();
+  }
+
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("click", function(){
+      selectSize(card.getAttribute("data-size"), parseInt(card.getAttribute("data-price"), 10), card);
+    });
+  });
+
+  function cardFor(size){
+    return document.querySelector('.card[data-size="' + size + '"]');
+  }
+
+  document.getElementById("qtyMinus").addEventListener("click", function(){
+    qty = Math.max(1, Math.min(20, qty - 1)); update();
+  });
+  document.getElementById("qtyPlus").addEventListener("click", function(){
+    qty = Math.max(1, Math.min(20, qty + 1)); update();
+  });
+
+  /* ---------- Berry burst on copy (never blocks the copy) ---------- */
+  var copyRow = document.getElementById("copyRow");
+  var copyBtn = document.getElementById("copyBtn");
+  function burst(){
+    if (reduced || !copyBtn.animate) return;
+    var colors = ["oklch(50% .20 25)", "oklch(80% .085 78)", "oklch(62% .14 350)", "oklch(42% .09 62)"];
+    var rect = copyBtn.getBoundingClientRect(), rowRect = copyRow.getBoundingClientRect();
+    var cx = rect.left - rowRect.left + rect.width / 2, cy = rect.top - rowRect.top + rect.height / 2;
+    for (var i = 0; i < 16; i++){
+      var d = document.createElement("span");
+      d.className = "burst-dot";
+      d.style.background = colors[i % colors.length];
+      d.style.left = cx + "px"; d.style.top = cy + "px";
+      copyRow.appendChild(d);
+      var ang = (Math.PI * 2 * i) / 16 + (i % 3) * 0.3;
+      var dist = 46 + (i % 4) * 16;
+      var anim = d.animate([
+        { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+        { transform: "translate(calc(-50% + " + (Math.cos(ang) * dist) + "px), calc(-50% + " + (Math.sin(ang) * dist - 14) + "px)) scale(.35)", opacity: 0 }
+      ], { duration: 650 + (i % 3) * 120, easing: "cubic-bezier(.17,.67,.35,1)" });
+      anim.onfinish = (function(el){ return function(){ el.remove(); }; })(d);
+    }
+  }
+
+  copyBtn.addEventListener("click", function(){
+    msgEl.select();
+    function done(){
+      copiedEl.textContent = "Copied — paste it into WhatsApp to send.";
+      burst();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msgEl.value).then(done).catch(function(){
+        try { document.execCommand("copy"); } catch(e){}
+        done();
+      });
+    } else {
+      try { document.execCommand("copy"); } catch(e){}
+      done();
+    }
+  });
+
+  /* ---------- Medium vs Large compare ---------- */
+  var compareBox = document.getElementById("compareBox");
+  var range = document.getElementById("compareRange");
+  var pos = 50;
+  function setPos(p, fromRange){
+    pos = Math.max(0, Math.min(100, p));
+    compareBox.style.setProperty("--pos", pos + "%");
+    if (!fromRange) range.value = Math.round(pos);
+  }
+  var dragging = false;
+  function posFromPointer(e){
+    var r = compareBox.getBoundingClientRect();
+    return ((e.clientX - r.left) / r.width) * 100;
+  }
+  compareBox.addEventListener("pointerdown", function(e){
+    dragging = true;
+    compareBox.setPointerCapture(e.pointerId);
+    setPos(posFromPointer(e));
+  });
+  compareBox.addEventListener("pointermove", function(e){
+    if (dragging) setPos(posFromPointer(e));
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    compareBox.addEventListener(ev, function(){ dragging = false; });
+  });
+  range.addEventListener("input", function(){ setPos(parseFloat(range.value), true); });
+  document.getElementById("showMedium").addEventListener("click", function(){
+    setPos(100);
+    selectSize("Medium", 3000, cardFor("Medium"));
+  });
+  document.getElementById("showLarge").addEventListener("click", function(){
+    setPos(0);
+    selectSize("Large", 4000, cardFor("Large"));
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  if (reduced || !("IntersectionObserver" in window)){
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Exploded layers spread + hero parallax (scroll, rAF-throttled) ---------- */
+  var layerCup = document.getElementById("layerCup");
+  var layersSection = document.getElementById("layers");
+  var heroImg = document.getElementById("heroImg");
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var vh = window.innerHeight;
+      var lr = layersSection.getBoundingClientRect();
+      var centerDelta = (lr.top + lr.height / 2) - vh / 2;
+      var spread = reduced ? 1 : Math.max(0, 1 - Math.abs(centerDelta) / (vh * 0.72));
+      layerCup.style.setProperty("--spread", spread.toFixed(3));
+      if (!reduced){
+        var hr = heroImg.parentNode.getBoundingClientRect();
+        var off = ((hr.top + hr.height / 2) - vh / 2) * -0.035;
+        off = Math.max(-16, Math.min(16, off));
+        heroImg.style.transform = "scale(1.1) translateY(" + off.toFixed(1) + "px)";
+      }
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Hero tilt (pointer + touch drag) ---------- */
+  var tilt = document.getElementById("heroTilt");
+  if (!reduced && window.matchMedia("(pointer: fine)").matches === false) { /* touch: tilt still via pointermove below */ }
+  if (!reduced){
+    tilt.addEventListener("pointermove", function(e){
+      var r = tilt.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      tilt.style.transform = "rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 9).toFixed(2) + "deg)";
+    });
+    tilt.addEventListener("pointerleave", function(){ tilt.style.transform = "rotateX(0deg) rotateY(0deg)"; });
   }
 
   update();
+})();
 </script>
 </body>
 </html>
