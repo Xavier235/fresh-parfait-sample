@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tizo's Parfait — Sample Shop</title>
-<meta name="description" content="Tizo's Parfait sample shopfront. Medium ₦3,000, Large ₦4,000. Generated sample pictures, to be replaced with real product photos.">
+<meta name="description" content="Tizo's Parfait sample shopfront. Medium ₦3,000, Large ₦4,000, Yogurt ₦3,500. Generated sample pictures, to be replaced with real product photos.">
 <style>
   /* One warm hue family in OKLCH (hue ~78); one loud berry accent, used only where eyes should go. */
   :root{
@@ -168,7 +168,7 @@
     <div>
       <h1>Fresh parfait, served cold</h1>
       <p class="lead">Layers of cream, granola and fruit in a chilled cup. Pick a size below — this sample shows how ordering could work.</p>
-      <p class="prices">Medium ₦3,000 · Large ₦4,000</p>
+      <p class="prices">Medium ₦3,000 · Large ₦4,000 · Yogurt ₦3,500</p>
       <a class="btn" href="#sizes">Pick a size</a>
     </div>
     <div class="tilt-scene">
@@ -183,9 +183,9 @@
     </div>
   </div>
 
-  <section id="sizes" class="reveal" aria-label="Parfait sizes">
-    <h2>Medium or Large?</h2>
-    <p class="section-note">Tap a size. The order message below updates straight away.</p>
+  <section id="sizes" class="reveal" aria-label="Parfait sizes and yogurt">
+    <h2>Medium, Large or Yogurt?</h2>
+    <p class="section-note">Tap a card. The order message below updates straight away.</p>
     <div class="grid">
       <button class="card selected" type="button" data-size="Medium" data-price="3000" aria-pressed="true">
         <img src="images/parfait-medium.webp" alt="Medium parfait cup with cream, granola, coconut flakes and red grapes">
@@ -203,6 +203,16 @@
           <strong>Large</strong><br>
           <span class="price">₦4,000</span>
           <span class="sub">Sample picture. Flavours and toppings to be confirmed.</span>
+          <span class="picked">Selected ✓</span>
+        </span>
+      </button>
+
+      <button class="card" type="button" data-size="Yogurt" data-price="3500" aria-pressed="false">
+        <img src="images/yogurt-sample.webp" alt="Sample cup of cold creamy yogurt with strawberries and mint beside it">
+        <span class="cardbody">
+          <strong>Yogurt</strong><br>
+          <span class="price">₦3,500</span>
+          <span class="sub">Sample picture. Flavour to be confirmed.</span>
           <span class="picked">Selected ✓</span>
         </span>
       </button>
@@ -321,9 +331,10 @@
     var total = selectedPrice * qty;
     qtyEl.textContent = qty;
     animateTotal(total);
+    var isYogurt = selectedSize === "Yogurt";
     msgEl.value =
-      "Hello, I would like to order parfait.\n" +
-      "Size: " + selectedSize + "\n" +
+      "Hello, I would like to order " + (isYogurt ? "yogurt" : "parfait") + ".\n" +
+      (isYogurt ? "Item: Yogurt" : "Size: " + selectedSize) + "\n" +
       "Quantity: " + qty + "\n" +
       "Unit price: " + money(selectedPrice) + "\n" +
       "Total: " + money(total) + "\n" +
