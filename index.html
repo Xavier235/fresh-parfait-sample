@@ -170,6 +170,12 @@
   .error{color:var(--accent-dark);font-weight:800;margin:4px 0 14px;line-height:1.45}
   .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;position:relative}
   .send-note{color:var(--muted);line-height:1.5;margin:12px 0 0}
+  .btn[hidden]{display:none}
+  button.btn:disabled{opacity:.65;cursor:wait}
+  .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+  .send-status{font-weight:800;line-height:1.5;margin:12px 0 0}
+  .send-status.ok{color:oklch(42% .12 145)}
+  .send-status.bad{color:var(--accent-dark)}
   .copied{color:oklch(42% .12 145);font-weight:800}
   .contact{margin-top:20px;line-height:1.55}
   .contact .num{font-size:20px;font-weight:900;color:var(--ink);text-decoration:none}
@@ -323,7 +329,7 @@
 
   <section class="builder reveal" id="order">
     <h2 style="margin-top:0">Your order</h2>
-    <p class="builder-note">Set quantities above, add your details, then place the order on WhatsApp.</p>
+    <p class="builder-note">Set quantities above, add your details, then place your order.</p>
 
     <div class="summary">
       <h3 class="summary-title" id="summaryHeading">Order summary</h3>
@@ -349,12 +355,18 @@
 
     <p class="error" id="orderError" role="alert" hidden></p>
 
+    <div class="hp" aria-hidden="true">
+      <label>Leave this empty <input type="text" id="custWebsite" tabindex="-1" autocomplete="off"></label>
+    </div>
+
     <div class="copy-row" id="copyRow">
-      <a class="btn" id="waBtn" href="https://wa.me/2348072667409" target="_blank" rel="noopener">Place order on WhatsApp</a>
+      <button class="btn" type="button" id="placeOrderBtn">Place order</button>
+      <a class="btn secondary" id="waBtn" href="https://wa.me/2348072667409" target="_blank" rel="noopener" hidden>Send on WhatsApp instead</a>
       <button class="btn secondary" type="button" id="copyBtn">Copy order</button>
       <span class="copied" id="copied" aria-live="polite"></span>
     </div>
-    <p class="send-note">Tap WhatsApp, then tap Send there to place your order. Nothing is charged here — payment and delivery are confirmed with her on WhatsApp.</p>
+    <p class="send-status" id="sendStatus" aria-live="polite"></p>
+    <p class="send-note">Placing your order sends the list straight to Tizo's Parfait on WhatsApp. Nothing is charged here — she confirms delivery and payment with you.</p>
 
     <div class="contact">
       <label>Order on WhatsApp or call</label>
@@ -373,7 +385,7 @@
   <footer>
     Tizo's Parfait — fresh parfait and yogurt, served cold. Wellness in a cup.<br>
     Follow on Instagram: <a href="https://www.instagram.com/tizo_parfait/" target="_blank" rel="noopener">@tizo_parfait</a><br>
-    Message on WhatsApp to confirm delivery. No payment or checkout on this page — ordering happens on WhatsApp.
+    Message on WhatsApp to confirm delivery. No payment is taken on this page.
   </footer>
 </main>
 
@@ -400,6 +412,9 @@
   var custName = document.getElementById("custName");
   var custPhone = document.getElementById("custPhone");
   var custAddr = document.getElementById("custAddr");
+  var placeOrderBtn = document.getElementById("placeOrderBtn");
+  var sendStatus = document.getElementById("sendStatus");
+  var custWebsite = document.getElementById("custWebsite");
 
   function money(n){ return "₦" + Math.round(n).toLocaleString("en-NG"); }
   function productById(id){ for (var k = 0; k < PRODUCTS.length; k++){ if (PRODUCTS[k].id === id) return PRODUCTS[k]; } return null; }
@@ -474,11 +489,13 @@
 
   function hideError(){ orderError.hidden = true; orderError.textContent = ""; }
 
+  function clearSendStatus(){ sendStatus.textContent = ""; sendStatus.className = "send-status"; }
   function setQty(id, val){
     if (!(id in quantities)) return;
     quantities[id] = Math.max(0, Math.min(MAX_QTY, val));
     hideError();
     copiedEl.textContent = "";
+    clearSendStatus();
     renderSummary();
   }
 
@@ -522,7 +539,7 @@
 
   /* Keep the WhatsApp text in sync as details are typed (page memory only) */
   [custName, custPhone, custAddr].forEach(function(field){
-    field.addEventListener("input", function(){ hideError(); renderSummary(); });
+    field.addEventListener("input", function(){ hideError(); clearSendStatus(); renderSummary(); });
   });
 
   waBtn.addEventListener("click", function(e){
@@ -579,6 +596,48 @@
       } catch(e){}
       done();
     }
+  });
+
+  /* ---------- Place order: server sends it to her WhatsApp ---------- */
+  placeOrderBtn.addEventListener("click", function(){
+    if (!validateOrder()) return;
+    var oldText = placeOrderBtn.textContent;
+    placeOrderBtn.disabled = true;
+    placeOrderBtn.textContent = "Sending…";
+    sendStatus.textContent = "";
+    sendStatus.className = "send-status";
+    var payload = {
+      name: custName.value.trim(),
+      phone: custPhone.value.trim(),
+      address: custAddr.value.trim(),
+      items: PRODUCTS.filter(function(pr){ return quantities[pr.id] > 0; })
+        .map(function(pr){ return { id: pr.id, qty: quantities[pr.id] }; }),
+      website: custWebsite ? custWebsite.value : ""
+    };
+    function fail(){
+      waBtn.hidden = false;
+      sendStatus.textContent = "The order couldn't be sent automatically just now. Send the same list with the WhatsApp button, or copy it.";
+      sendStatus.className = "send-status bad";
+    }
+    fetch("/api/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        if (res.ok && data && data.ok){
+          sendStatus.textContent = "Order sent to Tizo's Parfait on WhatsApp. She'll confirm delivery and payment with you there.";
+          sendStatus.className = "send-status ok";
+          copiedEl.textContent = "";
+          burst();
+        } else {
+          fail();
+        }
+      });
+    }).catch(fail).then(function(){
+      placeOrderBtn.disabled = false;
+      placeOrderBtn.textContent = oldText;
+    });
   });
 
   /* ---------- Medium vs Large compare ---------- */
