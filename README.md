@@ -7,9 +7,9 @@ Official shopfront for Tizo's Parfait (parfait + yogurt, order on WhatsApp).
 - Yogurt ₦3,500
 - WhatsApp / phone: +234 807 266 7409 (wa.me/2348072667409, order message prefilled)
 - Product pictures are generated placeholders, pending real product photos
-- Interactive sample: scroll layers, Medium/Large comparison slider, animated total
+- Interactive: scroll layers, Medium/Large comparison slider, animated total
 - Order-message builder — copyable, plus a WhatsApp button that opens the customer's own WhatsApp with the message ready; the site itself sends nothing. No payment/checkout.
 
 Pending from the business owner (not claimed on the page): delivery area/fee and real product photos. No flavours or toppings are offered; the page says to message on WhatsApp to confirm delivery.
 
-Logo: light inline SVG parfait-cup mark, with gentle layer-assemble, float, sheen and pointer tilt; all motion off under prefers-reduced-motion.
+Logo: Tizo's Parfait's real logo (images/logo.webp, green oval badge), shown unsqueezed in the header with a gentle float and light pointer tilt on its container; all motion off under prefers-reduced-motion. Instagram: @tizo_parfait. The browser-tab icon stays a simple clean cup mark because the detailed badge text is not legible at favicon size.

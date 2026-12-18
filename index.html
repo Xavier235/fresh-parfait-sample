@@ -40,24 +40,14 @@
   @media(max-width:760px){.drift-berry{display:none}}
   @keyframes berryDrift{from{transform:translateY(0)}to{transform:translateY(-12px)}}
   .brand{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
-  .logo-scene{width:64px;height:64px;flex:none;perspective:650px}
+  .logo-scene{width:60px;height:84px;flex:none;perspective:650px}
   .logo-tilt{transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
-  .logo-mark{position:relative;width:64px;height:64px;border-radius:20px;overflow:hidden;
-    background:var(--surface);border:1px solid var(--line);
-    box-shadow:0 12px 26px oklch(42% .09 62/.18);display:grid;place-items:center;
+  .logo-mark{position:relative;width:60px;height:84px;aspect-ratio:531/741;border-radius:18px;overflow:hidden;
+    background:#fff;border:1px solid var(--line);
+    box-shadow:0 12px 26px oklch(42% .09 62/.18);
     animation:logoFloat 4.5s ease-in-out infinite}
-  .logo-mark::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 32%,oklch(100% .02 80/.5) 48%,transparent 64%);
-    transform:translateX(-130%);animation:sheenSweep 5.5s ease-in-out infinite}
-  .logo-mark svg{width:50px;height:50px;display:block}
-  .lg-layer{transform-box:fill-box;animation:layerIn .7s cubic-bezier(.2,.8,.3,1.15) both}
-  .lg-l1{animation-delay:.05s}.lg-l2{animation-delay:.16s}.lg-l3{animation-delay:.27s}.lg-l4{animation-delay:.38s}
-  .lg-berry{transform-box:fill-box;animation:berryBob 2.8s ease-in-out infinite alternate}
-  .lg-b2{animation-delay:.5s}.lg-b3{animation-delay:1s}
-  @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  @keyframes layerIn{from{transform:translateY(-9px);opacity:0}to{transform:translateY(0);opacity:1}}
-  @keyframes berryBob{from{transform:translateY(0)}to{transform:translateY(-1.6px)}}
-  @keyframes sheenSweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+  .logo-mark img{width:100%;height:100%;object-fit:contain;display:block}
+  @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
   .brand strong{font-size:17px}
   .brand small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
   .prices{font-size:21px;font-weight:800;margin:16px 0 20px}
@@ -167,6 +157,9 @@
   .contact{margin-top:20px;line-height:1.55}
   .contact .num{font-size:20px;font-weight:900;color:var(--ink);text-decoration:none}
   .contact .num:hover{text-decoration:underline}
+  .contact .insta{font-weight:800;color:oklch(42% .09 62);text-decoration:none}
+  .contact .insta:hover{text-decoration:underline}
+  footer a{color:oklch(42% .09 62);font-weight:700}
   .contact p{margin:6px 0 14px;color:var(--muted)}
   .note{background:var(--bg);border:1px dashed var(--tan);border-radius:18px;
     padding:16px 18px;margin-top:18px;color:var(--muted);line-height:1.55}
@@ -180,8 +173,7 @@
     .tilt{transition:none}
     .card,.btn{transition:none}
     .logo-mark{animation:none}
-    .logo-mark::after{display:none}
-    .lg-layer,.lg-berry,.drift-berry{animation:none}
+    .drift-berry{animation:none}
     .logo-tilt{transition:none}
   }
 </style>
@@ -189,24 +181,14 @@
 <body>
 <main class="wrap">
   <div class="brand">
-    <div class="logo-scene" id="logoScene" aria-hidden="true">
+    <div class="logo-scene" id="logoScene">
       <div class="logo-tilt" id="logoTilt">
         <div class="logo-mark">
-          <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-            <path class="lg-layer lg-l4" d="M20.8 43h22.4l-.9 8.4a3 3 0 0 1-3 2.6H24.7a3 3 0 0 1-3-2.6z" fill="oklch(80% .085 78)"/>
-            <path class="lg-layer lg-l3" d="M20 36h24l-.8 7H20.8z" fill="oklch(99% .018 82)"/>
-            <path class="lg-layer lg-l2" d="M19 29h26l-1 7H20z" fill="oklch(80% .085 78)"/>
-            <path class="lg-layer lg-l1" d="M18 22h28l-1 7H19z" fill="oklch(97% .03 82)"/>
-            <circle class="lg-berry lg-b1" cx="24" cy="17" r="3.6" fill="oklch(50% .20 25)"/>
-            <circle class="lg-berry lg-b2" cx="32" cy="14.5" r="4.4" fill="oklch(58% .21 18)"/>
-            <circle class="lg-berry lg-b3" cx="40" cy="17.5" r="3.4" fill="oklch(50% .20 25)"/>
-            <path d="M15 20.5h34l-3.4 31a5 5 0 0 1-5 4.5H23.4a5 5 0 0 1-5-4.5z" fill="none" stroke="oklch(42% .09 62)" stroke-width="2.4" stroke-linejoin="round"/>
-            <ellipse cx="32" cy="9.5" rx="4.6" ry="2.2" transform="rotate(-14 32 9.5)" fill="oklch(62% .12 145)"/>
-          </svg>
+          <img src="images/logo.webp" width="420" height="586" alt="Tizo's Parfait logo — wellness in a cup">
         </div>
       </div>
     </div>
-    <div><strong>Tizo's Parfait</strong><small>Parfait &amp; yogurt, served cold</small></div>
+    <div><strong>Tizo's Parfait</strong><small>Wellness in a cup</small></div>
   </div>
 
   <div class="hero-grid">
@@ -328,7 +310,8 @@
     <div class="contact">
       <label>Order on WhatsApp or call</label>
       <p><a class="num" href="tel:+2348072667409">+234 807 266 7409</a><br>
-      Message on WhatsApp to confirm delivery. Your order opens ready to send.</p>
+      Message on WhatsApp to confirm delivery. Your order opens ready to send.<br>
+      Instagram: <a class="insta" href="https://www.instagram.com/tizo_parfait/" target="_blank" rel="noopener">@tizo_parfait</a></p>
       <a class="btn" id="waBtn" href="https://wa.me/2348072667409" target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
 
@@ -340,7 +323,9 @@
   <div class="note reveal">Keep chilled. Best served cold.</div>
 
   <footer>
-    Tizo's Parfait — fresh parfait and yogurt, served cold. Message on WhatsApp to confirm delivery. No payment or checkout on this page — ordering happens on WhatsApp.
+    Tizo's Parfait — fresh parfait and yogurt, served cold. Wellness in a cup.<br>
+    Follow on Instagram: <a href="https://www.instagram.com/tizo_parfait/" target="_blank" rel="noopener">@tizo_parfait</a><br>
+    Message on WhatsApp to confirm delivery. No payment or checkout on this page — ordering happens on WhatsApp.
   </footer>
 </main>
 
@@ -557,7 +542,7 @@
       var r = logoScene.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5;
       var y = (e.clientY - r.top) / r.height - 0.5;
-      logoTilt.style.transform = "rotateX(" + (-y * 12).toFixed(2) + "deg) rotateY(" + (x * 14).toFixed(2) + "deg)";
+      logoTilt.style.transform = "rotateX(" + (-y * 7).toFixed(2) + "deg) rotateY(" + (x * 8).toFixed(2) + "deg)";
     });
     logoScene.addEventListener("pointerleave", function(){ logoTilt.style.transform = "rotateX(0deg) rotateY(0deg)"; });
   }
