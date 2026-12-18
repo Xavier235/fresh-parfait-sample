@@ -141,6 +141,10 @@
   .total{font-size:26px;font-weight:900;margin:14px 0 16px}
   .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;position:relative}
   .copied{color:oklch(42% .12 145);font-weight:800}
+  .contact{margin-top:20px;line-height:1.55}
+  .contact .num{font-size:20px;font-weight:900;color:var(--ink);text-decoration:none}
+  .contact .num:hover{text-decoration:underline}
+  .contact p{margin:6px 0 14px;color:var(--muted)}
   .note{background:var(--bg);border:1px dashed var(--tan);border-radius:18px;
     padding:16px 18px;margin-top:18px;color:var(--muted);line-height:1.55}
   .note strong{color:var(--ink)}
@@ -192,7 +196,7 @@
         <span class="cardbody">
           <strong>Medium</strong><br>
           <span class="price">₦3,000</span>
-          <span class="sub">Sample picture. Flavours and toppings to be confirmed.</span>
+          <span class="sub">Sample picture.</span>
           <span class="picked">Selected ✓</span>
         </span>
       </button>
@@ -202,7 +206,7 @@
         <span class="cardbody">
           <strong>Large</strong><br>
           <span class="price">₦4,000</span>
-          <span class="sub">Sample picture. Flavours and toppings to be confirmed.</span>
+          <span class="sub">Sample picture.</span>
           <span class="picked">Selected ✓</span>
         </span>
       </button>
@@ -212,7 +216,7 @@
         <span class="cardbody">
           <strong>Yogurt</strong><br>
           <span class="price">₦3,500</span>
-          <span class="sub">Sample picture. Flavour to be confirmed.</span>
+          <span class="sub">Sample picture.</span>
           <span class="picked">Selected ✓</span>
         </span>
       </button>
@@ -238,7 +242,7 @@
         <li><span class="dot"></span><span><strong>Granola base</strong>Crunch right to the bottom.</span></li>
       </ul>
     </div>
-    <p class="caption">Generated sample picture — real flavours and layers to be confirmed by the business.</p>
+    <p class="caption">Generated sample picture — to be replaced with a real product photo.</p>
   </section>
 
   <section id="compare" class="reveal" aria-label="Compare Medium and Large parfait cups">
@@ -262,7 +266,7 @@
 
   <section class="builder reveal" id="order">
     <h2 style="margin-top:0">Build your order message</h2>
-    <p class="demo">Demo only — this makes a copyable message and sends nothing.</p>
+    <p class="demo">Your message updates here as you pick. Tap WhatsApp below to send it from your own phone, or copy it first.</p>
 
     <label id="qtyLabel">Quantity</label>
     <div class="qty" role="group" aria-labelledby="qtyLabel">
@@ -280,8 +284,15 @@
       <span class="copied" id="copied" aria-live="polite"></span>
     </div>
 
+    <div class="contact">
+      <label>Order on WhatsApp or call</label>
+      <p><a class="num" href="tel:+2348072667409">+234 807 266 7409</a><br>
+      Tap below and your order message opens ready to send.</p>
+      <a class="btn" id="waBtn" href="https://wa.me/2348072667409" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </div>
+
     <div class="note">
-      <strong>Still to be added:</strong> logo, WhatsApp/phone number, delivery area and fee, and the exact flavours and toppings list.
+      <strong>Still to be added:</strong> logo, delivery area and fee, and real product photos.
     </div>
   </section>
 
@@ -304,6 +315,7 @@
   var totalEl = document.getElementById("totalDisplay");
   var msgEl = document.getElementById("msg");
   var copiedEl = document.getElementById("copied");
+  var waBtn = document.getElementById("waBtn");
 
   function money(n){ return "₦" + Math.round(n).toLocaleString("en-NG"); }
 
@@ -339,6 +351,7 @@
       "Unit price: " + money(selectedPrice) + "\n" +
       "Total: " + money(total) + "\n" +
       "Please confirm availability and delivery.";
+    waBtn.href = "https://wa.me/2348072667409?text=" + encodeURIComponent(msgEl.value);
     copiedEl.textContent = "";
   }
 

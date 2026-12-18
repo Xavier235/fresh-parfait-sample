@@ -1,11 +1,13 @@
-# Fresh Parfait — Sample Shop
+# Tizo's Parfait — Sample Shop
 
-Standalone sample shopfront for a sister's parfait business.
+Standalone sample shopfront for Tizo's Parfait.
 
 - Medium ₦3,000
 - Large ₦4,000
+- Yogurt ₦3,500
+- WhatsApp / phone: +234 807 266 7409 (wa.me/2348072667409, order message prefilled)
 - Generated sample pictures only (to be replaced with real product photos)
 - Interactive sample: scroll layers, Medium/Large comparison slider, animated total
-- Demo copyable order-message builder — sends nothing, no payment/checkout
+- Order-message builder — copyable, plus a WhatsApp button that opens the customer's own WhatsApp with the message ready; the site itself sends nothing. No payment/checkout.
 
-Placeholders still to be added by the business owner: business name/logo, WhatsApp/phone, delivery area/fee, exact flavours/toppings.
+Still to be added by the business owner: logo, delivery area/fee, and real product photos (pictures are generated samples for now). No flavours or toppings are offered.
