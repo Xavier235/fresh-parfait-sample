@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tizo's Parfait — Sample Shop</title>
-<meta name="description" content="Tizo's Parfait sample shopfront. Medium ₦3,000, Large ₦4,000, Yogurt ₦3,500. Generated sample pictures, to be replaced with real product photos.">
+<title>Tizo's Parfait — Fresh Parfait &amp; Yogurt</title>
+<meta name="description" content="Tizo's Parfait — fresh parfait served cold. Medium ₦3,000, Large ₦4,000, Yogurt ₦3,500. Order on WhatsApp +234 807 266 7409; message to confirm delivery.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23be2545'/%3E%3Cpath d='M18 22h28l-3 28a5 5 0 0 1-5 4H26a5 5 0 0 1-5-4z' fill='%23fff7e8'/%3E%3Cpath d='M19.5 30h25l-.8 8H20.3z' fill='%23d9a960'/%3E%3Ccircle cx='26' cy='18' r='4' fill='%23be2545'/%3E%3Ccircle cx='34' cy='16' r='5' fill='%23e0445f'/%3E%3Ccircle cx='41' cy='19' r='3.5' fill='%23be2545'/%3E%3C/svg%3E">
 <style>
   /* One warm hue family in OKLCH (hue ~78); one loud berry accent, used only where eyes should go. */
@@ -39,8 +39,6 @@
   .drift-berry.d3{width:11px;height:11px;bottom:8%;right:16%;animation-delay:2.1s}
   @media(max-width:760px){.drift-berry{display:none}}
   @keyframes berryDrift{from{transform:translateY(0)}to{transform:translateY(-12px)}}
-  .samplebar{background:var(--ink);color:#fff;border-radius:999px;padding:11px 18px;
-    font-size:14px;font-weight:600;text-align:center;margin:6px 0 20px}
   .brand{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
   .logo-scene{width:64px;height:64px;flex:none;perspective:650px}
   .logo-tilt{transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
@@ -105,11 +103,10 @@
   .cardbody{display:block;padding:18px 20px 20px}
   .cardbody strong{font-size:24px}
   .card .price{font-size:27px;font-weight:900}
-  .card .sub{display:block;color:var(--muted);margin-top:6px;line-height:1.45}
   .card .picked{display:none;color:var(--accent);font-weight:800;margin-top:8px}
   .card.selected .picked{display:block}
 
-  /* Exploded layers: slices of the Large sample picture, spread by scroll (--spread 0..1 set in JS) */
+  /* Exploded layers: slices of the Large picture, spread by scroll (--spread 0..1 set in JS) */
   .layers-wrap{background:var(--surface);border:1px solid var(--line);border-radius:28px;
     padding:46px 18px 42px;display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:28px;align-items:center}
   @media(max-width:760px){.layers-wrap{grid-template-columns:1fr;padding:22px 14px 16px}}
@@ -154,7 +151,7 @@
   /* Order builder */
   .builder{position:relative;background:var(--surface);border:1px solid var(--line);
     border-radius:28px;padding:24px;overflow:hidden}
-  .builder .demo{color:var(--muted);margin:0 0 18px;line-height:1.5}
+  .builder .builder-note{color:var(--muted);margin:0 0 18px;line-height:1.5}
   label{font-weight:800;display:block}
   .qty{display:flex;align-items:center;gap:14px;margin:10px 0 18px}
   .qty button{width:48px;height:48px;border-radius:999px;border:2px solid var(--line);
@@ -191,8 +188,6 @@
 </head>
 <body>
 <main class="wrap">
-  <div class="samplebar">Sample website — pictures are generated samples, not real product photos yet</div>
-
   <div class="brand">
     <div class="logo-scene" id="logoScene" aria-hidden="true">
       <div class="logo-tilt" id="logoTilt">
@@ -211,7 +206,7 @@
         </div>
       </div>
     </div>
-    <div><strong>Tizo's Parfait</strong><small>Sample logo proposal</small></div>
+    <div><strong>Tizo's Parfait</strong><small>Parfait &amp; yogurt, served cold</small></div>
   </div>
 
   <div class="hero-grid">
@@ -220,7 +215,7 @@
       <span class="drift-berry d2" aria-hidden="true"></span>
       <span class="drift-berry d3" aria-hidden="true"></span>
       <h1>Fresh parfait, served cold</h1>
-      <p class="lead">Layers of cream, granola and fruit in a chilled cup. Pick a size below — this sample shows how ordering could work.</p>
+      <p class="lead">Layers of cream, granola and fruit in a chilled cup. Pick a size below and order on WhatsApp.</p>
       <p class="prices">Medium ₦3,000 · Large ₦4,000 · Yogurt ₦3,500</p>
       <a class="btn" href="#sizes">Pick a size</a>
     </div>
@@ -231,7 +226,7 @@
             <img id="heroImg" src="images/parfait-hero.webp" alt="Three clear parfait cups on crushed ice, layered with cream and granola, topped with grapes, strawberries and berries">
           </div>
         </div>
-        <p class="caption">Generated sample picture — to be replaced with a real photo of the product.</p>
+        <p class="caption">Fresh parfait, layered and chilled.</p>
       </div>
     </div>
   </div>
@@ -245,7 +240,6 @@
         <span class="cardbody">
           <strong>Medium</strong><br>
           <span class="price">₦3,000</span>
-          <span class="sub">Sample picture.</span>
           <span class="picked">Selected ✓</span>
         </span>
       </button>
@@ -255,17 +249,15 @@
         <span class="cardbody">
           <strong>Large</strong><br>
           <span class="price">₦4,000</span>
-          <span class="sub">Sample picture.</span>
           <span class="picked">Selected ✓</span>
         </span>
       </button>
 
       <button class="card" type="button" data-size="Yogurt" data-price="3500" aria-pressed="false">
-        <img src="images/yogurt-sample.webp" alt="Sample cup of cold creamy yogurt with strawberries and mint beside it">
+        <img src="images/yogurt.webp" alt="Cold creamy yogurt cup with strawberries and mint beside it">
         <span class="cardbody">
           <strong>Yogurt</strong><br>
           <span class="price">₦3,500</span>
-          <span class="sub">Sample picture.</span>
           <span class="picked">Selected ✓</span>
         </span>
       </button>
@@ -274,9 +266,9 @@
 
   <section id="layers" class="reveal" aria-label="Layers in a parfait cup">
     <h2>See the layers</h2>
-    <p class="section-note">Keep scrolling — the sample cup opens up, then comes back together. Labels describe this sample picture only.</p>
+    <p class="section-note">Keep scrolling — the cup opens up, then comes back together.</p>
     <div class="layers-wrap">
-      <div class="layer-cup" id="layerCup" role="img" aria-label="Sample large parfait cup split into layers: fruit and granola on top, cream, granola and coconut, cream and grapes, and a granola base">
+      <div class="layer-cup" id="layerCup" role="img" aria-label="Large parfait cup split into layers: fruit and granola on top, cream, granola and coconut, cream and grapes, and a granola base">
         <div class="slice" style="--i:0;top:0;height:26%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:0%"></span><span class="tag">Fruit on top</span></div>
         <div class="slice" style="--i:1;top:26%;height:16%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-162.5%"></span><span class="tag">Cream</span></div>
         <div class="slice" style="--i:2;top:42%;height:12%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-350%"></span><span class="tag">Granola &amp; coconut</span></div>
@@ -291,15 +283,15 @@
         <li><span class="dot"></span><span><strong>Granola base</strong>Crunch right to the bottom.</span></li>
       </ul>
     </div>
-    <p class="caption">Generated sample picture — to be replaced with a real product photo.</p>
+    <p class="caption">A large parfait, layer by layer.</p>
   </section>
 
   <section id="compare" class="reveal" aria-label="Compare Medium and Large parfait cups">
     <h2>Compare the sizes</h2>
     <p class="section-note">Drag the divider, tap a button, or use the slider to see Medium next to Large.</p>
     <div class="compare" id="compareBox" style="--pos:50%">
-      <img src="images/parfait-large.webp" alt="Large parfait cup sample">
-      <img class="top-img" id="compareTop" src="images/parfait-medium.webp" alt="Medium parfait cup sample">
+      <img src="images/parfait-large.webp" alt="Large parfait cup">
+      <img class="top-img" id="compareTop" src="images/parfait-medium.webp" alt="Medium parfait cup">
       <div class="divider" aria-hidden="true"></div>
       <div class="handle" aria-hidden="true">↔</div>
       <span class="corner left">Medium · ₦3,000</span>
@@ -310,12 +302,12 @@
       <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Compare Medium and Large. Left is Medium, right is Large.">
       <button class="btn secondary" type="button" id="showLarge">Show Large</button>
     </div>
-    <p class="caption">Sample pictures — Medium and Large cups as pictured, to be replaced with real product photos.</p>
+    <p class="caption">Medium and Large, side by side.</p>
   </section>
 
   <section class="builder reveal" id="order">
     <h2 style="margin-top:0">Build your order message</h2>
-    <p class="demo">Your message updates here as you pick. Tap WhatsApp below to send it from your own phone, or copy it first.</p>
+    <p class="builder-note">Your message updates here as you pick. Tap WhatsApp below to send it from your own phone.</p>
 
     <label id="qtyLabel">Quantity</label>
     <div class="qty" role="group" aria-labelledby="qtyLabel">
@@ -329,26 +321,26 @@
     <textarea id="msg" readonly></textarea>
     <div class="total" id="totalDisplay" aria-live="polite">Total: ₦3,000</div>
     <div class="copy-row" id="copyRow">
-      <button class="btn" type="button" id="copyBtn">Copy order message</button>
+      <button class="btn secondary" type="button" id="copyBtn">Copy order message</button>
       <span class="copied" id="copied" aria-live="polite"></span>
     </div>
 
     <div class="contact">
       <label>Order on WhatsApp or call</label>
       <p><a class="num" href="tel:+2348072667409">+234 807 266 7409</a><br>
-      Tap below and your order message opens ready to send.</p>
+      Message on WhatsApp to confirm delivery. Your order opens ready to send.</p>
       <a class="btn" id="waBtn" href="https://wa.me/2348072667409" target="_blank" rel="noopener">Send on WhatsApp</a>
     </div>
 
     <div class="note">
-      <strong>Still to be added:</strong> delivery area and fee, and real product photos. The logo is a sample proposal for the business to approve or replace.
+      <strong>Delivery:</strong> Message on WhatsApp to confirm delivery.
     </div>
   </section>
 
   <div class="note reveal">Keep chilled. Best served cold.</div>
 
   <footer>
-    Sample shopfront only. No payment or checkout on this page. Generated pictures must be replaced with real product photos before use. The logo is a sample proposal.
+    Tizo's Parfait — fresh parfait and yogurt, served cold. Message on WhatsApp to confirm delivery. No payment or checkout on this page — ordering happens on WhatsApp.
   </footer>
 </main>
 
