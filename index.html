@@ -85,15 +85,16 @@
 
   /* Exploded layers: slices of the Large sample picture, spread by scroll (--spread 0..1 set in JS) */
   .layers-wrap{background:var(--surface);border:1px solid var(--line);border-radius:28px;
-    padding:26px 18px 20px;display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:28px;align-items:center}
+    padding:46px 18px 42px;display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:28px;align-items:center}
   @media(max-width:760px){.layers-wrap{grid-template-columns:1fr;padding:22px 14px 16px}}
   .layer-cup{position:relative;aspect-ratio:3/4;--spread:0}
-  .slice{position:absolute;left:0;right:0;transform:translateY(calc((var(--i) - 2) * 30px * var(--spread)))}
+  .slice{position:absolute;left:0;right:0;transform:translateY(calc((var(--i) - 2) * 22px * var(--spread)))}
   .slice .clip{position:absolute;inset:0;overflow:hidden;border-radius:6px}
   .slice img{position:absolute;left:0;width:100%;height:auto;display:block}
   .slice .tag{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);
     font-weight:800;font-size:16px;color:var(--brown);white-space:nowrap;
     opacity:calc(.25 + .75 * var(--spread))}
+  @media(min-width:761px){.slice .tag{display:none}}
   @media(max-width:760px){
     .slice .tag{left:auto;right:8px;color:#fff;background:var(--brown);border-radius:999px;
       padding:5px 12px;font-size:14px}
