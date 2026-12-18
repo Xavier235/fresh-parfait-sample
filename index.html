@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Parfait — Sample Shop</title>
+<meta name="description" content="Sample fresh parfait shopfront. Medium ₦3,000, Large ₦4,000. Generated sample pictures, to be replaced with real product photos.">
+<style>
+  :root{--bg:#fff8f1;--ink:#2b2118;--muted:#7a6a5e;--accent:#b85c38;--card:#ffffff;--line:#eadfd4}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:1020px;margin:0 auto;padding:20px 18px 56px}
+  .samplebar{background:#2b2118;color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;text-align:center;margin:8px 0 18px}
+  .brand{display:flex;align-items:center;gap:12px;margin:10px 0 18px}
+  .logo{width:52px;height:52px;border-radius:16px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+  .brand small{color:var(--muted);display:block}
+  h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:6px 0 12px;text-wrap:balance}
+  .lead{font-size:19px;color:var(--muted);max-width:620px;text-wrap:pretty}
+  .prices{font-size:20px;font-weight:800;margin:18px 0}
+  .hero{width:100%;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .hero img{width:100%;height:auto;display:block}
+  .caption{font-size:13px;color:var(--muted);margin:8px 2px 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 24px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
+  .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;width:100%}
+  .card.selected{border-color:var(--accent);box-shadow:0 10px 30px rgba(184,92,56,.18)}
+  .card img{width:100%;height:260px;object-fit:cover;display:block}
+  .cardbody{padding:18px}
+  .price{font-size:26px;font-weight:900}
+  .builder{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:20px}
+  label{font-weight:700}
+  .qty{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
+  .qty button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer}
+  textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:16px;padding:14px;font:inherit;background:#fff8f1}
+  .total{font-size:24px;font-weight:900;margin:12px 0}
+  .note{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:16px;margin-top:16px;color:var(--muted)}
+  footer{color:var(--muted);font-size:14px;margin-top:28px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="samplebar">Sample website — pictures are generated samples, not real product photos yet</div>
+
+  <div class="brand">
+    <div class="logo">P</div>
+    <div><strong>[Your business name here]</strong><small>Logo and brand name to be added</small></div>
+  </div>
+
+  <h1>Fresh parfait, served cold</h1>
+  <p class="lead">Layers of cream, granola and fruit in a chilled cup. Choose your size below — this sample page shows how ordering could work.</p>
+  <p class="prices">Medium ₦3,000 · Large ₦4,000</p>
+  <a class="btn" href="#order">Order parfait</a>
+
+  <div class="hero" style="margin-top:24px">
+    <img src="images/parfait-hero.webp" alt="Three clear parfait cups on crushed ice with cream, granola, grapes and strawberries">
+  </div>
+  <p class="caption">Generated sample picture — to be replaced with a real photo of the product.</p>
+
+  <section class="grid" aria-label="Parfait sizes">
+    <button class="card selected" type="button" data-size="Medium" data-price="3000" onclick="selectSize(this)">
+      <img src="images/parfait-medium.webp" alt="Medium parfait cup sample">
+      <span class="cardbody" style="display:block">
+        <strong style="font-size:24px">Medium</strong><br>
+        <span class="price">₦3,000</span><br>
+        <span style="color:#7a6a5e">Generated sample picture. Exact flavours/toppings to be confirmed.</span>
+      </span>
+    </button>
+
+    <button class="card" type="button" data-size="Large" data-price="4000" onclick="selectSize(this)">
+      <img src="images/parfait-large.webp" alt="Large parfait cup sample">
+      <span class="cardbody" style="display:block">
+        <strong style="font-size:24px">Large</strong><br>
+        <span class="price">₦4,000</span><br>
+        <span style="color:#7a6a5e">Generated sample picture. Exact flavours/toppings to be confirmed.</span>
+      </span>
+    </button>
+  </section>
+
+  <section class="builder" id="order">
+    <h2 style="margin-top:0">Build your order message</h2>
+    <p style="color:#7a6a5e">This is a demo only — it creates a copyable message and sends nothing.</p>
+
+    <label for="qty">Quantity</label>
+    <div class="qty">
+      <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+      <strong id="qtyDisplay" style="font-size:22px;min-width:32px;text-align:center">1</strong>
+      <button type="button" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+      <span style="color:#7a6a5e">1–20 cups</span>
+    </div>
+
+    <label for="msg">Your order message</label>
+    <textarea id="msg" readonly></textarea>
+    <div class="total" id="totalDisplay">Total: ₦3,000</div>
+    <button class="btn" type="button" onclick="copyMsg()">Copy order message</button>
+    <span id="copied" style="margin-left:10px;color:#2e7d32;font-weight:700"></span>
+
+    <div class="note">
+      <strong>Still to be added:</strong> business name and logo, WhatsApp/phone number, delivery area and delivery fee, and the exact flavours/toppings list.
+    </div>
+  </section>
+
+  <div class="note">Keep chilled. Best served cold.</div>
+
+  <footer>
+    Sample shopfront only. No payment or checkout on this page. Generated pictures must be replaced with real product photos before use.
+  </footer>
+</main>
+
+<script>
+  var selectedSize = "Medium";
+  var selectedPrice = 3000;
+  var qty = 1;
+
+  function money(n){ return "₦" + n.toLocaleString("en-NG"); }
+
+  function update(){
+    var total = selectedPrice * qty;
+    document.getElementById("qtyDisplay").textContent = qty;
+    document.getElementById("totalDisplay").textContent = "Total: " + money(total);
+    document.getElementById("msg").value =
+      "Hello, I would like to order parfait.\n" +
+      "Size: " + selectedSize + "\n" +
+      "Quantity: " + qty + "\n" +
+      "Unit price: " + money(selectedPrice) + "\n" +
+      "Total: " + money(total) + "\n" +
+      "Please confirm availability and delivery.";
+    document.getElementById("copied").textContent = "";
+  }
+
+  function selectSize(el){
+    document.querySelectorAll(".card").forEach(function(c){ c.classList.remove("selected"); });
+    el.classList.add("selected");
+    selectedSize = el.getAttribute("data-size");
+    selectedPrice = parseInt(el.getAttribute("data-price"), 10);
+    update();
+    document.getElementById("order").scrollIntoView({behavior:"smooth"});
+  }
+
+  function changeQty(d){
+    qty = Math.max(1, Math.min(20, qty + d));
+    update();
+  }
+
+  function copyMsg(){
+    var ta = document.getElementById("msg");
+    ta.select();
+    navigator.clipboard.writeText(ta.value).then(function(){
+      document.getElementById("copied").textContent = "Copied — paste it into WhatsApp to send.";
+    }).catch(function(){
+      document.execCommand("copy");
+      document.getElementById("copied").textContent = "Copied — paste it into WhatsApp to send.";
+    });
+  }
+
+  update();
+</script>
+</body>
+</html>
