@@ -130,7 +130,7 @@
   .compare{position:relative;border-radius:28px;overflow:hidden;background:var(--surface);
     border:1px solid var(--line);aspect-ratio:16/10;touch-action:none;user-select:none;cursor:ew-resize}
   @media(max-width:700px){.compare{aspect-ratio:4/3.4}}
-  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%}
   .compare .top-img{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
   .compare .divider{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;margin-left:-2px;
     background:#fff;box-shadow:0 0 0 1px oklch(27% .05 70/.25),0 4px 16px oklch(27% .05 70/.35)}
@@ -149,7 +149,7 @@
   /* Real photos gallery */
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .gallery figure{margin:0;min-width:0}
-  .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:18px;
+  .gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:18px;
     border:1px solid var(--line);background:var(--surface)}
   .gallery figcaption{font-size:13px;color:var(--muted);margin:8px 2px 0;line-height:1.45}
 
@@ -253,7 +253,7 @@
     <p class="section-note">Set how many of each you want. Your order list below updates straight away.</p>
     <div class="grid">
       <div class="card" data-product="Medium">
-        <img src="images/parfait-medium.webp" alt="Real Tizo's Parfait cup topped with granola, coconut flakes and a red grape under a dome lid">
+        <img src="images/parfait-medium.webp" style="object-position:center 64%" alt="Real Tizo's Parfait cup topped with granola, coconut flakes and a red grape under a dome lid">
         <div class="cardbody">
           <strong>Medium</strong><br>
           <span class="price">₦3,000</span>
@@ -268,7 +268,7 @@
       </div>
 
       <div class="card" data-product="Large">
-        <img src="images/parfait-large.webp" alt="Real Tizo's Parfait cup topped with granola and coconut flakes under a dome lid; the label reads Wellness in a cup">
+        <img src="images/parfait-large.webp" style="object-position:center 58%" alt="Real Tizo's Parfait cup topped with granola and coconut flakes under a dome lid; the label reads Wellness in a cup">
         <div class="cardbody">
           <strong>Large</strong><br>
           <span class="price">₦4,000</span>
@@ -283,7 +283,7 @@
       </div>
 
       <div class="card" data-product="Yogurt">
-        <img src="images/yogurt.webp" alt="Closed tub of Tizo's Greek Yogurt; the label reads Greek Yogurt Unsweetened">
+        <img src="images/yogurt.webp" style="object-position:center 60%" alt="Closed tub of Tizo's Greek Yogurt; the label reads Greek Yogurt Unsweetened">
         <div class="cardbody">
           <strong>Yogurt</strong><br>
           <span class="price">₦3,500</span>
