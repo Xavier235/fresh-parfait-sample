@@ -146,6 +146,13 @@
   .compare-controls input[type=range]{flex:1;min-width:180px;height:44px;accent-color:var(--accent)}
   .compare-controls .btn{padding:13px 20px;font-size:16px}
 
+  /* Real photos gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .gallery figure{margin:0;min-width:0}
+  .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:18px;
+    border:1px solid var(--line);background:var(--surface)}
+  .gallery figcaption{font-size:13px;color:var(--muted);margin:8px 2px 0;line-height:1.45}
+
   /* Order list + customer details */
   .builder{position:relative;background:var(--surface);border:1px solid var(--line);
     border-radius:28px;padding:24px;overflow:hidden}
@@ -233,7 +240,7 @@
       <div class="tilt" id="heroTilt">
         <div class="hero-card">
           <div class="parallax">
-            <img id="heroImg" src="images/parfait-hero.webp" alt="Three clear parfait cups on crushed ice, layered with cream and granola, topped with grapes, strawberries and berries">
+            <img id="heroImg" src="images/parfait-hero.webp" alt="Real Tizo's Parfait cup under a dome lid, topped with granola, coconut flakes and red grapes; the label reads Wellness in a cup">
           </div>
         </div>
         <p class="caption">Parfait, layered and chilled.</p>
@@ -246,7 +253,7 @@
     <p class="section-note">Set how many of each you want. Your order list below updates straight away.</p>
     <div class="grid">
       <div class="card" data-product="Medium">
-        <img src="images/parfait-medium.webp" alt="Medium parfait cup with cream, granola, coconut flakes and red grapes">
+        <img src="images/parfait-medium.webp" alt="Real Tizo's Parfait cup topped with granola, coconut flakes and a red grape under a dome lid">
         <div class="cardbody">
           <strong>Medium</strong><br>
           <span class="price">₦3,000</span>
@@ -261,7 +268,7 @@
       </div>
 
       <div class="card" data-product="Large">
-        <img src="images/parfait-large.webp" alt="Large tall parfait cup with cream, granola, coconut flakes, grapes and strawberries">
+        <img src="images/parfait-large.webp" alt="Real Tizo's Parfait cup topped with granola and coconut flakes under a dome lid; the label reads Wellness in a cup">
         <div class="cardbody">
           <strong>Large</strong><br>
           <span class="price">₦4,000</span>
@@ -276,7 +283,7 @@
       </div>
 
       <div class="card" data-product="Yogurt">
-        <img src="images/yogurt.webp" alt="Cold creamy yogurt cup with strawberries and mint beside it">
+        <img src="images/yogurt.webp" alt="Closed tub of Tizo's Greek Yogurt; the label reads Greek Yogurt Unsweetened">
         <div class="cardbody">
           <strong>Yogurt</strong><br>
           <span class="price">₦3,500</span>
@@ -296,7 +303,7 @@
     <h2>See the layers</h2>
     <p class="section-note">Keep scrolling — the cup opens up, then comes back together.</p>
     <div class="layers-wrap">
-      <div class="layer-cup" id="layerCup" role="img" aria-label="Large parfait cup split into layers: fruit and granola on top, cream, granola and coconut, cream and grapes, and a granola base">
+      <div class="layer-cup" id="layerCup" role="img" aria-label="Real parfait cup split into layers: grapes and granola on top, granola and coconut, then cream">
         <div class="slice" style="--i:0;top:0;height:26%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:0%"></span><span class="tag">Fruit on top</span></div>
         <div class="slice" style="--i:1;top:26%;height:16%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-162.5%"></span><span class="tag">Cream</span></div>
         <div class="slice" style="--i:2;top:42%;height:12%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-350%"></span><span class="tag">Granola &amp; coconut</span></div>
@@ -304,22 +311,22 @@
         <div class="slice" style="--i:4;top:74%;height:26%"><span class="clip"><img src="images/parfait-large.webp" alt="" style="top:-284.6%"></span><span class="tag">Granola base</span></div>
       </div>
       <ul class="layer-list">
-        <li><span class="dot"></span><span><strong>Fruit on top</strong>Grapes and strawberries over granola.</span></li>
+        <li><span class="dot"></span><span><strong>Fruit on top</strong>Grapes over granola and coconut.</span></li>
         <li><span class="dot"></span><span><strong>Cream</strong>A thick, chilled layer.</span></li>
         <li><span class="dot"></span><span><strong>Granola &amp; coconut</strong>The crunchy layer.</span></li>
         <li><span class="dot"></span><span><strong>Cream &amp; grapes</strong>More cream, with fruit through it.</span></li>
         <li><span class="dot"></span><span><strong>Granola base</strong>Crunch right to the bottom.</span></li>
       </ul>
     </div>
-    <p class="caption">A large parfait, layer by layer.</p>
+    <p class="caption">A real parfait cup, layer by layer.</p>
   </section>
 
   <section id="compare" class="reveal" aria-label="Compare Medium and Large parfait cups">
     <h2>Compare the sizes</h2>
     <p class="section-note">Drag the divider, tap a button, or use the slider to see Medium next to Large.</p>
     <div class="compare" id="compareBox" style="--pos:50%">
-      <img src="images/parfait-large.webp" alt="Large parfait cup">
-      <img class="top-img" id="compareTop" src="images/parfait-medium.webp" alt="Medium parfait cup">
+      <img src="images/parfait-large.webp" alt="Real Tizo's Parfait cup topped with granola and red grapes">
+      <img class="top-img" id="compareTop" src="images/parfait-medium.webp" alt="Real Tizo's Parfait cup topped with granola, coconut flakes and a red grape">
       <div class="divider" aria-hidden="true"></div>
       <div class="handle" aria-hidden="true">↔</div>
       <span class="corner left">Medium · ₦3,000</span>
@@ -330,7 +337,26 @@
       <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="Compare Medium and Large. Left is Medium, right is Large.">
       <button class="btn secondary" type="button" id="showLarge">Show Large</button>
     </div>
-    <p class="caption">Medium and Large, side by side.</p>
+    <p class="caption">Real parfait cups — pick Medium ₦3,000 or Large ₦4,000 above.</p>
+  </section>
+
+  <section id="photos" class="reveal" aria-label="Real photos of Tizo's Parfait cups and yogurt">
+    <h2>Real photos</h2>
+    <p class="section-note">Real Tizo's Parfait cups and yogurt, just as they are served.</p>
+    <div class="gallery">
+      <figure>
+        <img src="images/gallery-topdown.webp" width="720" height="720" loading="lazy" alt="Top view of a Tizo's Parfait cup showing granola, coconut flakes and red grapes under the lid">
+        <figcaption>Granola and coconut topping, seen from above.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-open-yogurt.webp" width="720" height="720" loading="lazy" alt="Open tub of creamy white yogurt, seen from above">
+        <figcaption>Yogurt, smooth and chilled.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-yellow-table.webp" width="720" height="720" loading="lazy" alt="Tizo's Parfait cup on a yellow table, topped with granola and a red grape">
+        <figcaption>Ready to serve, straight from Tizo's Parfait.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="builder reveal" id="order">

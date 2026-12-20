@@ -6,7 +6,7 @@ Official shopfront for Tizo's Parfait (parfait + yogurt, order on WhatsApp).
 - Large ₦4,000
 - Yogurt ₦3,500
 - WhatsApp / phone: +234 807 266 7409
-- Product pictures are generated placeholders, pending real product photos
+- Product pictures are real Tizo's Parfait photos supplied by the owner (parfait cups, topping from above, and the labelled Greek Yogurt tub)
 - Interactive: scroll layers, Medium/Large comparison slider, multi-item order list
 
 ## How ordering works
@@ -25,7 +25,7 @@ Chosen route: CallMeBot (free for personal use, sends to the owner's own number 
 2. Send that bot contact this exact WhatsApp message: `I allow callmebot to send me messages`
 3. The bot replies with her personal APIKEY ("API Activated for your phone number. Your APIKEY is ...").
 
-Then put that key only in Vercel: project **fresh-parfait-sample → Settings → Environment Variables → add `WHATSAPP_APIKEY`** with the key as the value, then redeploy. Never put the key in this repo, in index.html, or in chat. `.env.example` lists the variable names only. Until this is done, `/api/order` returns 503 `not_configured` and the page shows the fallback — no fake "sent" claim.
+Then put that key only in Vercel: project **tizos-parfait → Settings → Environment Variables → add `WHATSAPP_APIKEY`** with the key as the value, then redeploy. Never put the key in this repo, in index.html, or in chat. `.env.example` lists the variable names only. Until this is done, `/api/order` returns 503 `not_configured` and the page shows the fallback — no fake "sent" claim.
 
 Endpoint used by the function (server-side only): `https://api.callmebot.com/whatsapp.php?phone=[number]&text=[urlencoded message]&apikey=[key]`.
 
@@ -33,6 +33,6 @@ Optional switch: set `WHATSAPP_PROVIDER=meta` plus `WHATSAPP_TOKEN` and `WHATSAP
 
 Security basics: server-side validation against a fixed catalog/prices, field length caps, a honeypot field, secrets only in server env vars, no customer data stored. Real rate-limiting would need extra infrastructure.
 
-Pending from the business owner (not claimed on the page): delivery area/fee and real product photos. No flavours or toppings are offered; the page says to message on WhatsApp to confirm delivery.
+Pending from the business owner (not claimed on the page): delivery area/fee. No flavours or toppings are offered; the page says to message on WhatsApp to confirm delivery.
 
 Logo: Tizo's Parfait's real logo (images/logo.webp, green oval badge), shown unsqueezed in the header with a gentle float and light pointer tilt on its container; all motion off under prefers-reduced-motion. Instagram: @tizo_parfait. The browser-tab icon stays a simple clean cup mark because the detailed badge text is not legible at favicon size.
