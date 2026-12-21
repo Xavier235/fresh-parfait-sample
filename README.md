@@ -11,7 +11,7 @@ Official shopfront for Tizo's Parfait (parfait + yogurt, order on WhatsApp).
 
 ## How ordering works
 
-The customer sets quantities, adds a name, phone and delivery note, then chooses **Continue to WhatsApp**. The site prepares the same readable order text and opens a `wa.me` link to +234 807 266 7409. The customer must review it and tap **Send** in WhatsApp. The site does not send automatically and never claims that WhatsApp opened or that an order was sent. A small, accessible icon animation and truthful status appear only after the customer attempts that handoff. Reduced-motion settings keep the icon still. **Copy order message** remains available as a fallback.
+The customer sets quantities, adds a name, phone and delivery note, then chooses **Continue to WhatsApp**. The site prepares the same readable order text and opens a `wa.me` link to +234 807 266 7409. The customer must review it and tap **Send** in WhatsApp. The site does not send automatically and never claims that WhatsApp opened or that an order was sent. The send arrow flies briefly when the customer starts that handoff, with truthful status; it does not animate or claim WhatsApp’s own Send action. Reduced-motion settings keep the arrow still. **Copy order message** remains available as a fallback.
 
 No order details are sent to this website's server or stored by this page. Nothing is charged here; delivery and payment are confirmed with the business.
 
