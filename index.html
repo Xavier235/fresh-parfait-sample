@@ -144,8 +144,9 @@ footer{border-color:#493541;color:#bcaeba}
 .footer-inner a{color:#f39ab8}
 @media(max-width:560px){
   .section-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
-  #menu .section-head:after{width:54px;height:54px;flex-basis:54px;font-size:32px}
-  .section-head .section-note{grid-column:1/-1}
+  #menu .section-head:after{grid-column:2;grid-row:1;justify-self:end;width:54px;height:54px;flex-basis:54px;font-size:32px}
+  #menu .section-head>div{grid-column:1;grid-row:1}
+  #menu .section-head .section-note{grid-column:1/-1;grid-row:2}
   .menu-card{padding:25px 24px 22px;border-radius:29px}
   .menu-bottom{align-items:end;gap:8px}
   .menu-card .price{font-size:24px}
