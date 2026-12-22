@@ -223,6 +223,16 @@ h1{color:#3b261d}h1 em{color:#81432d}
 .delivery-note{background:#ffe5d5;color:#65493c}.delivery-note strong{color:var(--ink)}
 footer{border-top-color:#edc8b2;color:var(--muted)}
 .footer-inner a{color:#984a2e}
+/* Correct higher-specificity remnants from the previous dark theme. */
+section{color:var(--ink)}
+.summary-title,.line-info,.total,.field label,.qty-val{color:var(--ink)}
+.empty-note,.field .hint{color:var(--muted)}
+.field input::placeholder,.field textarea::placeholder{color:#755548;opacity:1}
+.action-row .wa-link,.action-row .wa-link:hover{background:#f2b18f;color:var(--ink);box-shadow:0 10px 28px rgba(155,79,49,.12)}
+.action-row .wa-link:hover{background:#e99a72}
+.action-row .btn.ghost{background:#fff8f3;color:var(--ink);border-color:#edc8b2}
+.action-row .btn.ghost:hover{background:#ffe7d8}
+.contact-row .contact-num,.contact-row a{color:#81432d!important}
 ::selection{background:#f2b18f;color:#3b261d}
 </style>
 </head>
