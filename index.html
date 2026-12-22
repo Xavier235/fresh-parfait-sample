@@ -235,6 +235,40 @@ section{color:var(--ink)}
 .action-row .btn.ghost:hover{background:#ffe7d8}
 .contact-row .contact-num,.contact-row a{color:#81432d!important}
 ::selection{background:#f2b18f;color:#3b261d}
+
+/*
+Fruit-motion inspiration adapted from Fruitend by NetBr3ak / Szymon Jędryczko.
+https://github.com/NetBr3ak/fruitend — MIT License. This page uses new CSS-drawn fruit only; no Fruitend photos or fonts are used.
+
+MIT License
+Copyright (c) 2024 Szymon Jędryczko
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+.parfait-fruit{position:absolute;z-index:4;display:block;pointer-events:none;transform-origin:50% 75%;will-change:transform}
+.parfait-fruit--peach{top:17%;right:-12px;width:44px;height:52px;border:1px solid rgba(124,76,54,.22);border-radius:53% 47% 47% 53%/59% 59% 41% 41%;background:radial-gradient(ellipse at 28% 24%,rgba(255,255,255,.72) 0 8%,transparent 35%),linear-gradient(145deg,#ffe0cb 0%,#f2b18f 58%,#e8946d 100%);box-shadow:0 9px 20px rgba(116,67,45,.17);animation:fruitend-drift 11s ease-in-out infinite}
+.parfait-fruit--peach:before{content:"";position:absolute;top:-6px;right:6px;width:18px;height:11px;border-radius:100% 0 100% 0;background:#718552;transform:rotate(-18deg);box-shadow:0 2px 5px rgba(70,74,48,.16)}
+.parfait-fruit--berry{top:31%;left:-6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 33% 28%,#ffd6b6 0 1.5px,transparent 2px),radial-gradient(circle at 55% 58%,#bd4a55 0 65%,#913746 100%);box-shadow:8px 2px 0 -2px #cf5e64,4px 9px 0 -2px #a84350;animation:fruitend-drift 9s ease-in-out -3s infinite}
+@keyframes fruitend-drift{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-6px,0) rotate(1deg)}}
+@media(max-width:560px){.parfait-fruit--peach{top:15%;right:-5px;width:38px;height:46px}.parfait-fruit--berry{top:31%;left:2px;width:17px;height:17px}}
+@media(prefers-reduced-motion:reduce){.parfait-fruit{animation:none!important;will-change:auto}}
+
 </style>
 </head>
 <body>
@@ -254,7 +288,7 @@ section{color:var(--ink)}
         <div class="hero-actions"><a class="btn light" href="#menu">Choose your cup <span class="arrow" aria-hidden="true">↘</span></a><span class="tagline">Wellness in a cup</span></div>
       </div>
       <div class="deck-wrap" id="deckWrap" aria-label="Real Tizo's Parfait photos">
-        <span class="deck-glow" aria-hidden="true"></span><span class="deck-star" aria-hidden="true">✳</span><span class="deck-spark" aria-hidden="true">✦</span>
+        <span class="deck-glow" aria-hidden="true"></span><span class="deck-star" aria-hidden="true">✳</span><span class="deck-spark" aria-hidden="true">✦</span><span class="parfait-fruit parfait-fruit--peach" aria-hidden="true"></span><span class="parfait-fruit parfait-fruit--berry" aria-hidden="true"></span>
         <div class="photo-stage" id="photoStage" aria-live="off">
           <figure class="photo-card" role="group" aria-label="Photo 1 of 4" aria-hidden="true"><img src="images/gallery-topdown.webp" alt="Top view of a Tizo's Parfait cup beneath its clear lid"><figcaption class="photo-caption"><span>Real Tizo's Parfait</span><span>01 / 04</span></figcaption></figure>
           <figure class="photo-card" role="group" aria-label="Photo 2 of 4" aria-hidden="true"><img src="images/gallery-yellow-table.webp" alt="Tizo's Parfait cup on a yellow table"><figcaption class="photo-caption"><span>From Tizo's kitchen</span><span>02 / 04</span></figcaption></figure>
