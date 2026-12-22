@@ -162,6 +162,68 @@ footer{border-color:#493541;color:#bcaeba}
   .menu-card:hover{transform:none}
 }
 
+/* Site-wide peach palette refresh — visual styling only; product and order behavior stay unchanged. */
+:root{
+  --cream:#fff1e7;--paper:#fffaf6;--ink:#3b261d;--muted:#674a3d;--berry:#9c4f31;
+  --pink:#f2b18f;--wine:#633b2d;--line:#edc8b2;--green:#87472f;--radius:27px;
+  color-scheme:light;
+}
+body{background:var(--cream);color:var(--ink)}
+:focus-visible{outline-color:#a65332}
+.hero{color:var(--ink);background:radial-gradient(ellipse at 79% 38%,rgba(235,147,105,.24),transparent 44%),radial-gradient(ellipse at 15% 95%,rgba(239,175,137,.26),transparent 48%),linear-gradient(135deg,#fff5ee 0%,#ffe6d5 57%,#f5c6a7 100%)}
+.hero:before{opacity:.12;background-image:radial-gradient(rgba(113,68,48,.2) .65px,transparent .8px)}
+.hero:after{background:radial-gradient(ellipse at 76% 28%,rgba(234,144,101,.24),transparent 38%),radial-gradient(ellipse at 24% 83%,rgba(245,190,156,.28),transparent 40%)}
+.topbar{border-bottom-color:rgba(118,70,49,.2)}
+.top-link{color:#81472f}.top-link:hover{color:#4d2d21}
+.kicker{color:#81432d}.kicker:before{background:#e99b73;box-shadow:0 0 18px rgba(220,132,91,.38)}
+h1{color:#3b261d}h1 em{color:#81432d}
+.hero-lead{color:#65493c}.tagline{color:#81432d}
+.btn{background:#f2b18f;color:#3b261d}
+.btn:hover{background:#e99a72;box-shadow:0 12px 28px rgba(155,79,49,.2)}
+.btn.light{background:#f8cdb5;color:#3b261d}.btn.light:hover{background:#f3b18f}
+.btn.ghost{background:#fff8f3;border-color:#edc8b2;color:#3b261d}.btn.ghost:hover{background:#ffe7d8}
+.deck-glow{background:rgba(226,147,106,.28)}
+.photo-card{background:#f2d4c1;border-color:rgba(124,76,54,.24)}
+.photo-card:after{background:linear-gradient(transparent,rgba(52,29,21,.72))}
+.deck-star{color:#b96a48;text-shadow:0 0 24px rgba(233,166,128,.55)}
+.deck-spark{color:#ba7044}
+.deck-controls{background:rgba(255,248,243,.9);border-color:rgba(152,88,61,.24)}
+.deck-dot{border-color:rgba(152,88,61,.35)}
+.deck-dot[aria-current="true"]{border-color:#a65332;background:#f2b18f}
+.scroll-cue{color:#81432d}.scroll-line{background:rgba(128,79,58,.24)}
+.section-note,.order-head p{color:var(--muted)}
+.eyebrow{color:#9c4f31}
+#menu .section-head:after{border-color:#e9bea5;color:#a65332}
+#menu h2,#photos h2,#order h2{color:var(--ink)}
+.menu-card{border-color:#edcbb7;background:var(--paper);box-shadow:0 10px 34px rgba(116,67,45,.08)}
+.menu-card:before{background:linear-gradient(90deg,#e99a72,#ffd0b4)}
+.menu-card:hover{border-color:#d99471;box-shadow:0 18px 38px rgba(116,67,45,.14)}
+.menu-card.yogurt{background:linear-gradient(135deg,#fffaf6,#ffe8d9)}
+.menu-meta{color:#9c4f31}.menu-meta span:last-child{color:#755548}
+.menu-card h3{color:var(--ink)}.menu-card p{color:var(--muted)}
+.menu-rule{background:#edcbb7}
+.menu-card .price{color:#984a2e}
+.qty-btn,.mini-btn{border-color:#e5bfa8;background:#fff7f1;color:var(--ink)}
+.qty-btn:hover,.mini-btn:hover{border-color:#a65332}
+.line-amt{color:#87472f}
+.gallery-figure{background:#efd6c5}
+.gallery-figure figcaption{background:linear-gradient(transparent,rgba(55,31,22,.74))}
+.order-panel{background:var(--paper);border-color:#edcbb7;box-shadow:0 20px 60px rgba(116,67,45,.1)}
+.summary{background:#fff0e6;border-color:#edc8b2}
+.order-list li{background:#fffaf6;border-color:#edc8b2}
+.field input,.field textarea{background:#fffaf6;border-color:#e6bfa8;color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:#a65332}
+.error{color:#913c2c}
+.wa-link{background:#f2b18f;color:#3b261d}
+.wa-link:hover{background:#e99a72;box-shadow:0 12px 28px rgba(155,79,49,.2)}
+.wa-link.is-handing-off{box-shadow:0 0 0 4px rgba(201,112,75,.2)}
+.send-status,.copied{color:#75452f}
+.contact-row{border-top-color:#edc8b2;color:var(--muted)}
+.contact-num{color:var(--ink)!important}
+.delivery-note{background:#ffe5d5;color:#65493c}.delivery-note strong{color:var(--ink)}
+footer{border-top-color:#edc8b2;color:var(--muted)}
+.footer-inner a{color:#984a2e}
+::selection{background:#f2b18f;color:#3b261d}
 </style>
 </head>
 <body>
