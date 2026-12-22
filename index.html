@@ -336,6 +336,12 @@ SOFTWARE.
 }
 @media(prefers-reduced-motion:reduce){.gallery-figure{transform:none!important;transition:none!important}.mobile-order-dock a{transition:none}}
 
+/* Give every product tile its own warm depth, with a matching hover lift. */
+#menu .menu-card[data-product="Medium"]{--tile-shadow:0 12px 30px rgba(203,116,82,.16),0 3px 8px rgba(58,36,27,.05);--tile-shadow-hover:0 18px 38px rgba(203,116,82,.23),0 5px 12px rgba(58,36,27,.07)}
+#menu .menu-card[data-product="Large"]{--tile-shadow:0 12px 32px rgba(159,91,61,.15),0 3px 8px rgba(58,36,27,.05);--tile-shadow-hover:0 18px 40px rgba(159,91,61,.22),0 5px 12px rgba(58,36,27,.07)}
+#menu .menu-card[data-product="Yogurt"]{--tile-shadow:0 12px 30px rgba(219,161,103,.20),0 3px 8px rgba(58,36,27,.05);--tile-shadow-hover:0 18px 38px rgba(219,161,103,.27),0 5px 12px rgba(58,36,27,.07)}
+#menu .menu-card{box-shadow:var(--tile-shadow)}
+#menu .menu-card:hover{box-shadow:var(--tile-shadow-hover)}
 </style>
 </head>
 <body>
