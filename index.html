@@ -306,6 +306,36 @@ SOFTWARE.
 }
 @media(prefers-reduced-motion:reduce){.parfait-fruit--blueberry{animation:none!important}}
 
+
+
+/* Original, lightweight pointer adaptation inspired by vanilla-tilt.js (MIT):
+   https://github.com/micku7zu/vanilla-tilt.js — no library or device sensors bundled. */
+.gallery-grid{perspective:1100px}
+.gallery-figure{
+  transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));
+  transform-style:preserve-3d;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease;
+}
+.gallery-figure:hover{box-shadow:0 20px 40px rgba(116,67,45,.16)}
+.mobile-order-dock{display:none}
+.mobile-order-dock[hidden]{display:none!important}
+@media(max-width:560px){
+  body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .mobile-order-dock:not([hidden]){
+    position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));
+    bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 12px 10px 16px;border:1px solid #edc8b2;border-radius:22px;
+    background:rgba(255,248,243,.96);color:#3b261d;box-shadow:0 12px 34px rgba(116,67,45,.18);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+  }
+  .mobile-order-dock>div{display:grid;gap:2px;min-width:0}
+  .mobile-order-count{font-size:12px;color:#755548}
+  .mobile-order-total{font-size:16px;font-weight:900;white-space:nowrap}
+  .mobile-order-dock a{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:999px;background:#984a2e;color:#fff;text-decoration:none;font-size:14px;font-weight:850;white-space:nowrap}
+  .mobile-order-dock a:active{transform:scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){.gallery-figure{transform:none!important;transition:none!important}.mobile-order-dock a{transition:none}}
+
 </style>
 </head>
 <body>
@@ -390,6 +420,12 @@ SOFTWARE.
   </section>
 
   <footer><div class="footer-inner"><span>Tizo's Parfait — parfait and yogurt, served cold. Wellness in a cup.</span><span><a href="https://www.instagram.com/tizo_parfait/" target="_blank" rel="noopener">Follow @tizo_parfait ↗</a></span></div><p>Message on WhatsApp to confirm delivery. No payment is taken on this page.</p></footer>
+
+  <aside class="mobile-order-dock" id="mobileOrderDock" aria-label="Order shortcut" hidden>
+    <div><span class="mobile-order-count" id="mobileOrderCount"></span><strong class="mobile-order-total" id="mobileOrderTotal" aria-live="polite"></strong></div>
+    <a href="#order">Review order <span aria-hidden="true">↘</span></a>
+  </aside>
+
 </main>
 <script>
 (function(){
@@ -420,6 +456,14 @@ SOFTWARE.
     deck.addEventListener("pointerup", function(e){if(e.pointerType === "touch")resetDeck();});
     deck.addEventListener("pointercancel", resetDeck);
   }
+  /* Pointer-only 3D photo depth adapted from vanilla-tilt.js (MIT); never runs on touch. */
+  var galleryCards=Array.from(document.querySelectorAll(".gallery-figure"));
+  var finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(!reduced&&finePointer){galleryCards.forEach(function(card){
+    card.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var r=card.getBoundingClientRect();if(!r.width||!r.height)return;var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty("--tilt-x",(x*3.2).toFixed(2)+"deg");card.style.setProperty("--tilt-y",(-y*3.2).toFixed(2)+"deg");});
+    function resetPhotoTilt(){card.style.setProperty("--tilt-x","0deg");card.style.setProperty("--tilt-y","0deg");}
+    card.addEventListener("pointerleave",resetPhotoTilt);card.addEventListener("pointercancel",resetPhotoTilt);
+  });}
   var revealEls = document.querySelectorAll(".reveal");
   if (reduced || !("IntersectionObserver" in window)) revealEls.forEach(function(el){el.classList.add("in");});
   else { var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.12});revealEls.forEach(function(el){io.observe(el);}); }
@@ -427,7 +471,7 @@ SOFTWARE.
   var PRODUCTS=[{id:"Medium",label:"Medium parfait",price:3000},{id:"Large",label:"Large parfait",price:4000},{id:"Yogurt",label:"Yogurt",price:3500}];
   var quantities={Medium:0,Large:0,Yogurt:0},MAX_QTY=20;
   var orderList=document.getElementById("orderList"),emptyNote=document.getElementById("emptyNote"),totalEl=document.getElementById("totalDisplay");
-  var waBtn=document.getElementById("waBtn"),copiedEl=document.getElementById("copied"),orderError=document.getElementById("orderError");
+  var waBtn=document.getElementById("waBtn"),copiedEl=document.getElementById("copied"),orderError=document.getElementById("orderError"),dockOrderVisible=false;
   var custName=document.getElementById("custName"),custPhone=document.getElementById("custPhone"),custAddr=document.getElementById("custAddr");
   var sendStatus=document.getElementById("sendStatus"),copyBtn=document.getElementById("copyBtn");
   function money(n){return "₦"+Math.round(n).toLocaleString("en-NG");}
@@ -450,7 +494,12 @@ SOFTWARE.
         controls.appendChild(makeButton("dec",pr.id,"−","Decrease "+pr.label+" quantity"));controls.appendChild(qty);controls.appendChild(makeButton("inc",pr.id,"+","Increase "+pr.label+" quantity"));controls.appendChild(makeButton("remove",pr.id,"Remove","Remove "+pr.label+" from order"));li.appendChild(info);li.appendChild(controls);orderList.appendChild(li);}
     });
     emptyNote.hidden=any;totalEl.textContent="Items total: "+money(cartTotal());waBtn.href="https://wa.me/2348072667409?text="+encodeURIComponent(buildMessage());
+    var dock=document.getElementById("mobileOrderDock"),dockCount=document.getElementById("mobileOrderCount"),dockTotal=document.getElementById("mobileOrderTotal"),count=cartCount();
+    if(dock&&dockCount&&dockTotal){dock.hidden=count===0||dockOrderVisible;dockCount.textContent=count+" "+(count===1?"item":"items");dockTotal.textContent=money(cartTotal());}
   }
+  var dockOrderSection=document.getElementById("order");
+  if(dockOrderSection&&"IntersectionObserver" in window){var dockObserver=new IntersectionObserver(function(entries){var visible=entries.some(function(entry){return entry.isIntersecting;});if(visible!==dockOrderVisible){dockOrderVisible=visible;renderSummary();}},{threshold:.01});dockObserver.observe(dockOrderSection);}
+  else if(dockOrderSection){var checkDockOrder=function(){var r=dockOrderSection.getBoundingClientRect(),visible=r.top<window.innerHeight&&r.bottom>0;if(visible!==dockOrderVisible){dockOrderVisible=visible;renderSummary();}};window.addEventListener("scroll",checkDockOrder,{passive:true});window.addEventListener("resize",checkDockOrder);}
   function validateOrder(){var message="";if(cartCount()===0)message="Add at least one item to place your order.";else if(!custName.value.trim())message="Please add your name so she knows who is ordering.";
     if(message){orderError.textContent=message;orderError.hidden=false;(cartCount()===0?document.querySelector('[data-inc="Medium"]'):custName).focus();return false;}hideError();return true;}
   document.querySelectorAll("[data-inc]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-inc");setQty(id,quantities[id]+1);});});
